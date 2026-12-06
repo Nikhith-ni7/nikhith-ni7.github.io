@@ -153,7 +153,7 @@
 
   /* Projects */
   .projects { display: grid; gap: 22px; }
-  .project { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; }
+  .project { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0; }
   .project .body { padding: 38px; }
   .project .num { font-family: var(--mono); font-size: 12px; color: var(--sky); letter-spacing: .04em; }
   .project h3 { font-size: 26px; line-height: 1.25; margin: 10px 0 14px; }
@@ -324,6 +324,16 @@
     .writeups, .credentials { grid-template-columns: 1fr; }
     .fact { grid-template-columns: 1fr; gap: 2px; }
   }
+
+  .star { display: grid; gap: 12px; margin: 4px 0 0; position: relative; z-index: 1; }
+  .star > div { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: baseline; }
+  .star dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding-top: 2px; }
+  .star dd { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .star .result { margin-top: 2px; padding: 14px 16px; border-radius: 12px; background: rgba(41,52,255,.10); border: 1px solid var(--line-blue); }
+  .star .result dt { color: var(--sky); }
+  .star .result dd { color: var(--text); }
+  .star b { color: #fff; font-weight: 600; }
+  @media (max-width: 560px) { .star > div { grid-template-columns: 1fr; gap: 4px; } }
 
   .menu-btn { display: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line-blue); background: var(--navy); cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
   .menu-btn span { display: block; width: 16px; height: 2px; border-radius: 2px; background: #fff; transition: transform .2s; }
@@ -525,8 +535,12 @@
         <div class="body">
           <div class="num">01 · DETECTION AS CODE</div>
           <h3>Detection-as-code pipeline</h3>
-          <p>Windows detections written as Sigma rules, linted and replayed against labelled events on every push, then converted automatically to Splunk SPL and Microsoft KQL for Defender XDR and Sentinel. The rules cover ClickFix, LOLBins, LSASS dumping, Defender tampering, Kerberoasting and shadow-copy deletion.</p>
-          <p>CI fails if a rule doesn't lint, a test event behaves unexpectedly, or a captured attack goes undetected. A custom Sigma evaluator fails loudly on unsupported features, so no rule can pass by being silently skipped.</p>
+          <dl class="star">
+            <div><dt>Situation</dt><dd>Most 2025–2026 intrusions start with techniques like ClickFix, LOLBins and LSASS dumping, and end with shadow-copy deletion before ransomware. Detection rules for them are usually written per SIEM and shipped untested.</dd></div>
+            <div><dt>Task</dt><dd>Write each Windows detection once, prove it works before it ships, and deploy it to Splunk and Microsoft tools without rewriting it.</dd></div>
+            <div><dt>Action</dt><dd>Wrote Sigma rules with documented false positives and renamed-binary coverage. Built a Python rule evaluator and a GitHub Actions pipeline that lints every rule, replays labelled attack and benign events, converts the rules and blocks any regression.</dd></div>
+            <div class="result"><dt>Result</dt><dd><b>12 rules</b> covering <b>11 ATT&amp;CK techniques</b>, auto-converted to <b>3 query targets</b> (Splunk SPL, Defender XDR KQL, Sentinel KQL). <b>67 of 67</b> labelled test cases pass on every push, and a missed attack fails the build.</dd></div>
+          </dl>
           <div class="tags"><span class="tag">Sigma</span><span class="tag">pySigma</span><span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">SPL</span><span class="tag">KQL</span></div>
           <div class="links">
             <a class="btn btn-primary" href="https://github.com/Nikhith-ni7/detection-as-code-pipeline" target="_blank" rel="noopener">View repository ↗</a>
@@ -548,8 +562,12 @@
         <div class="body">
           <div class="num">02 · CLOUD IDENTITY</div>
           <h3>Sentinel identity detection &amp; response lab</h3>
-          <p>Seven KQL analytics rules for identity attacks: password spray, MFA push flooding, MFA fatigue followed by success, new-country sign-in, impossible travel, suspicious inbox rules and high-risk sign-ins. Everything deploys from a generated ARM template.</p>
-          <p>A containment playbook (Logic App, managed identity, no stored secrets) revokes sessions and disables accounts only for allow-listed lab users, and runs in dry-run mode by default.</p>
+          <dl class="star">
+            <div><dt>Situation</dt><dd>Password spray, MFA fatigue and malicious inbox rules are the most common ways into Microsoft 365, and slow manual response lets an attacker keep the session.</dd></div>
+            <div><dt>Task</dt><dd>Detect these identity attacks in Microsoft Sentinel and contain compromised accounts automatically, without risk of locking out real users.</dd></div>
+            <div><dt>Action</dt><dd>Wrote KQL analytics rules with account and IP entity mapping, built test data with tricky negative cases, generated the deployment as ARM templates, and built a Logic App playbook that revokes sessions and disables accounts only for allow-listed users, in dry-run mode by default.</dd></div>
+            <div class="result"><dt>Result</dt><dd><b>7 of 7</b> queries returned the expected results in Azure Monitor Logs and <b>6 rules created Sentinel incidents</b>. The rules flagged every planted attack and <b>none of the benign look-alikes</b> (a user making 4 typos, a single MFA denial). The playbook uses <b>no stored secrets</b>.</dd></div>
+          </dl>
           <div class="tags"><span class="tag">Microsoft Sentinel</span><span class="tag">KQL</span><span class="tag">Entra ID</span><span class="tag">Logic Apps</span><span class="tag">Microsoft Graph</span><span class="tag">ARM</span></div>
           <div class="links">
             <a class="btn btn-primary" href="https://github.com/Nikhith-ni7/sentinel-identity-detection-lab" target="_blank" rel="noopener">View repository ↗</a>
@@ -572,8 +590,12 @@
         <div class="body">
           <div class="num">03 · AI IN THE SOC</div>
           <h3>AI-assisted alert triage</h3>
-          <p>A Python CLI and local dashboard that triages Wazuh and Sentinel alerts. Decision rules set the verdict. A local LLM (Qwen3 via Ollama) writes the triage note, orders the investigation steps and gives a second opinion. An analyst approves or replaces every verdict.</p>
-          <p>To block prompt injection, the model only sees a schema projection: no log text, IPs, hashes or paths. Its output is checked against allowed ATT&amp;CK IDs and a fixed list of investigation steps.</p>
+          <dl class="star">
+            <div><dt>Situation</dt><dd>Analysts face more alerts than they can review. Putting an LLM in the loop adds two risks: attacker-controlled log text can inject prompts, and a model verdict is hard to audit.</dd></div>
+            <div><dt>Task</dt><dd>Speed up triage with a local LLM without letting it decide the verdict or be manipulated through log content.</dd></div>
+            <div><dt>Action</dt><dd>Built a CLI and dashboard for Wazuh and Sentinel alerts. Decision rules set the verdict, and the model writes the note, investigation steps and a second opinion from schema-only evidence with no log text, IPs or hashes. Added capped VirusTotal and AbuseIPDB enrichment, and a 75-alert labelled benchmark including 25 cases designed to break the rules.</dd></div>
+            <div class="result"><dt>Result</dt><dd>Rules solved <b>19 of 25 hard cases (76%)</b>, sent all 6 misses to analyst review and marked <b>0 malicious alerts as benign</b>. The benchmark showed the model's second opinion was weaker (<b>11 of 25</b>), so it stays advisory. Drafts take <b>1.9 s</b> with Qwen3 1.7B and <b>6.6 s</b> with 8B, and a <b>real Sysmon alert</b> from a Windows 11 endpoint was triaged end to end.</dd></div>
+          </dl>
           <div class="tags"><span class="tag">Python</span><span class="tag">Wazuh</span><span class="tag">Ollama</span><span class="tag">Qwen3</span><span class="tag">VirusTotal</span><span class="tag">AbuseIPDB</span></div>
           <div class="links">
             <a class="btn btn-primary" href="https://github.com/Nikhith-ni7/ai-assisted-alert-triage" target="_blank" rel="noopener">View repository ↗</a>
@@ -596,8 +618,12 @@
         <div class="body">
           <div class="num">04 · INCIDENT RESPONSE</div>
           <h3>Ransomware precursor investigation</h3>
-          <p>Detects and links three steps that often come before ransomware: Kerberoasting across domain controllers, certificate abuse through a misconfigured AD CS template (ESC1), and deletion of shadow copies and backups.</p>
-          <p>Findings that share an account within two hours are grouped into an unconfirmed same-actor hypothesis, listed with the evidence still needed to confirm it, and written up as a full incident report. The project documents its known evasions and limits.</p>
+          <dl class="star">
+            <div><dt>Situation</dt><dd>Kerberoasting, AD CS certificate abuse (ESC1) and backup deletion often come before ransomware, but they show up in three different logs: domain controllers, the certificate authority and endpoints. Alerting on each one alone misses the story.</dd></div>
+            <div><dt>Task</dt><dd>Detect each stage and link them into a single investigation an analyst can act on.</dd></div>
+            <div><dt>Action</dt><dd>Wrote Python detections for Kerberoasting bursts across all DCs (RC4 rated higher than AES), ESC1 issuance using the template inventory and the issued identity, and recovery-inhibition commands. Linked findings that share an account within 2 hours, added custom Wazuh rules and wrote the incident report.</dd></div>
+            <div class="result"><dt>Result</dt><dd>Linked <b>3 attack stages</b> from <b>3 log sources</b> into one same-actor hypothesis, listing the evidence still needed to confirm it. Findings reproduce exactly, even with duplicated or reordered events, and the report documents <b>3 known evasions</b>.</dd></div>
+          </dl>
           <div class="tags"><span class="tag">Active Directory</span><span class="tag">AD CS</span><span class="tag">Python</span><span class="tag">Wazuh rules</span><span class="tag">Sysmon</span></div>
           <div class="links">
             <a class="btn btn-primary" href="https://github.com/Nikhith-ni7/ransomware-precursor-investigation" target="_blank" rel="noopener">View repository ↗</a>
