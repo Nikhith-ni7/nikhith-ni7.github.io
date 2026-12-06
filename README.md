@@ -23,7 +23,7 @@ I build defenses, then attack them: threat modelling and attack-testing apps at 
 
 I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic University (Aug 2024 – May 2026, GPA 3.93)**, certified in **CompTIA Security+** and **Microsoft SC-200**. At DestinationNova I threat-model and attack-test web apps before launch (111/111 malicious inputs refused, 187 automated tests, 0 known production dependency vulnerabilities). In my lab I work on SOC operations and detection engineering: building SIEM detections mapped to MITRE ATT&CK, testing them in CI, triaging alerts with a human in the loop, and writing incident reports the next analyst can act on.
 
-**Open to:** SOC Analyst · Security Analyst · Detection Engineer roles · willing to relocate
+**Open to:** Security Analyst · SOC Analyst · Application Security · Detection Engineer roles · willing to relocate
 
 ## Featured projects
 
