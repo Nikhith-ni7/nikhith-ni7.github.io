@@ -456,7 +456,7 @@
       </figure>
       <div class="card intro reveal">
         <h3>Hi, I'm Sai Nikhith Atmakuri.</h3>
-        <p>I'm a cybersecurity analyst with a Master's in Computer Science from Florida Atlantic University and a Security Analyst at DestinationNova Corp. I started in vulnerability intelligence, researching CVEs and exploitation trends, then moved through network analysis and log investigations into detection engineering.</p>
+        <p>I'm a cybersecurity analyst with a Master's in Computer Science from Florida Atlantic University and a Security Analyst at DestinationNova Corp., where I threat-model and security-test apps that handle sensitive personal data. I started in security research, researching CVEs and exploitation trends, then moved through network analysis and log investigations into detection engineering.</p>
         <p>Today I write detections as code, test them against real and synthetic telemetry, triage alerts with a human in the loop, and write incident reports clear enough that the next analyst can act on them.</p>
         <div class="intro-cta">
           <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
@@ -489,12 +489,13 @@
         <div class="card tl-card">
           <div class="tl-top"><h3>Security Analyst</h3><span class="badge">Current</span></div>
           <div class="tl-org">DestinationNova Corp.</div>
-          <ul>
-            <li>Supports security analysis across web applications and infrastructure, including authorization testing of APIs.</li>
-            <li>Analyzes network and host activity with Wireshark, tcpdump and Nmap on Linux, Windows and macOS.</li>
-            <li>Automates checks and reporting with Python, Bash and PowerShell.</li>
-          </ul>
-          <div class="tags"><span class="tag">Authorization testing</span><span class="tag">Node.js / Supertest</span><span class="tag">Wireshark</span><span class="tag">Python</span></div>
+          <dl class="star">
+            <div><dt>Situation</dt><dd>DestinationNova is piloting two apps that hold highly sensitive data: a family passport app with children's records, and a web app where adults save suspicious messages and share them with one trusted reviewer.</dd></div>
+            <div><dt>Task</dt><dd>Make both apps secure by design before launch, and prove it with tests rather than claims.</dd></div>
+            <div><dt>Action</dt><dd>Threat-modelled the web app with STRIDE, including prompt injection for its AI feature. Moved every permission check to the server, hardened sign-in (lockout, encrypted single-use admin authenticator codes, OAuth 2.0 with PKCE, no account enumeration) and set a strict Content Security Policy. Built NoSQL-injection and fuzzing tests for the passport API.</dd></div>
+            <div class="result"><dt>Result</dt><dd><b>111 malicious inputs</b> (operator injection, path traversal, mass assignment, prototype pollution) refused with <b>no data changed</b>. <b>187 automated tests</b> passing across both apps, <b>0 vulnerabilities</b> in the production dependency audit, and database rules that deny <b>100% of direct client access</b>. Launch blockers documented for leadership sign-off.</dd></div>
+          </dl>
+          <div class="tags"><span class="tag">Threat modelling (STRIDE)</span><span class="tag">AppSec testing</span><span class="tag">OAuth 2.0 / OIDC</span><span class="tag">Firebase</span><span class="tag">Node.js</span><span class="tag">CSP</span></div>
         </div>
       </div>
       <div class="tl-item reveal">
