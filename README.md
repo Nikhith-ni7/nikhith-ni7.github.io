@@ -73,8 +73,9 @@ I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic 
 ## Built with
 
 - Hand-written **HTML and CSS** in a single `index.html`: no framework, no build step and no trackers
-- Fonts: Poppins, Inter and JetBrains Mono from Google Fonts
-- Responsive layout with a mobile menu, scroll-reveal animations and reduced-motion support
+- Fonts: Inter Tight (headings), Inter (body) and JetBrains Mono (labels) from Google Fonts, on a fixed type scale
+- Responsive layout tested at phone, tablet and desktop sizes, with a mobile menu and a nav that highlights the current section
+- Accessibility: skip link, visible keyboard focus, readable contrast, no auto-scrolling text and reduced-motion support
 - Open Graph tags for link previews on LinkedIn and other sites
 - Hosted for free on **GitHub Pages**
 

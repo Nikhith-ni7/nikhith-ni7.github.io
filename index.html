@@ -12,12 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nikhith-ni7.github.io/">
 <meta property="og:title" content="Sai Nikhith Atmakuri | Security Analyst: AppSec &amp; Detection Engineering">
-<meta property="og:description" content="Detection engineering and SOC portfolio: Sigma detection-as-code, Microsoft Sentinel identity detections, AI-assisted alert triage and ransomware precursor investigation.">
+<meta property="og:description" content="Security Analyst portfolio: application security testing at work, plus detection engineering projects in Sigma, Microsoft Sentinel, alert triage and ransomware investigation.">
 <meta property="og:image" content="https://nikhith-ni7.github.io/images/profile.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #000;
@@ -27,16 +27,19 @@
     --line-blue: rgba(0, 85, 255, 0.22);
     --text: #fff;
     --muted: rgba(255, 255, 255, 0.62);
-    --dim: rgba(255, 255, 255, 0.4);
+    --dim: rgba(255, 255, 255, 0.56);
     --blue: #2934ff;
     --blue-glow: rgba(17, 0, 255, 0.5);
     --navy: #031457;
     --sky: #7c8bff;
     --ok: #4ade80;
     --pending: #fbbf24;
-    --head: "Poppins", system-ui, sans-serif;
+    --head: "Inter Tight", "Inter", system-ui, sans-serif;
     --sans: "Inter", system-ui, -apple-system, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    /* type scale */
+    --fs-xs: 12px; --fs-sm: 14px; --fs-base: 16px; --fs-md: 18px; --fs-lg: 22px; --fs-xl: 28px;
+    --section: 96px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -47,7 +50,13 @@
   }
   a { color: inherit; text-decoration: none; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  h1, h2, h3 { font-family: var(--head); font-weight: 500; letter-spacing: -0.01em; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  p, dd, li { text-wrap: pretty; }
+  ::selection { background: rgba(41,52,255,.6); color: #fff; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; border-radius: 10px; background: var(--blue); font-weight: 500; }
+  .skip:focus { top: 12px; }
+  [id] { scroll-margin-top: 88px; }
 
   /* Buttons */
   .btn {
@@ -74,18 +83,20 @@
     backdrop-filter: blur(14px);
   }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 600; font-size: 19px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 600; font-size: var(--fs-md); letter-spacing: -0.01em; }
   .logo-mark {
     width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
     background: var(--blue); box-shadow: 0 4px 18px var(--blue-glow);
     font-family: var(--mono); font-size: 13px; font-weight: 500;
   }
-  .nav-links { display: flex; align-items: center; gap: 32px; font-size: 14px; color: var(--muted); }
-  .nav-links a:hover { color: var(--text); }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: var(--fs-sm); color: var(--muted); }
+  .nav-links a:not(.btn) { position: relative; padding: 6px 0; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-links a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--blue); }
   .nav-links .btn { color: var(--text); padding: 10px 18px; font-size: 14px; }
 
   /* Hero */
-  .hero { position: relative; padding: 170px 0 60px; text-align: center; overflow: hidden; }
+  .hero { position: relative; padding: 160px 0 24px; text-align: center; overflow: hidden; }
   .beams {
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
@@ -100,7 +111,7 @@
   }
   .pill {
     display: inline-flex; align-items: center; gap: 10px;
-    font-size: 13px; color: var(--muted); margin-bottom: 26px;
+    font-size: var(--fs-sm); color: var(--muted); margin-bottom: 24px;
   }
   .pill .avatars { display: flex; }
   .pill .avatars span {
@@ -109,30 +120,25 @@
   }
   .pill .avatars span:first-child { margin-left: 0; }
   .pill b { color: var(--text); font-weight: 600; }
-  .hero h1 { font-size: clamp(42px, 6.4vw, 72px); line-height: 1.1; max-width: 15ch; margin: 0 auto; }
+  .hero h1 { font-size: clamp(38px, 6.4vw, 72px); line-height: 1.05; letter-spacing: -0.035em; max-width: 16ch; margin: 0 auto; }
   .hero h1 .grad {
     background: linear-gradient(180deg, #fff 30%, #9aa6ff);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hero p.lede { max-width: 56ch; margin: 24px auto 0; color: var(--muted); font-size: 17px; }
-  .hero .cta { display: flex; gap: 12px; justify-content: center; margin-top: 36px; flex-wrap: wrap; }
-
-  /* Tool strip */
-  .strip { margin-top: 72px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
-  .strip-track { display: flex; gap: 64px; width: max-content; animation: scroll 32s linear infinite; }
-  .strip-track span { font-family: var(--head); font-size: 22px; font-weight: 500; color: rgba(255,255,255,.45); white-space: nowrap; }
-  @keyframes scroll { to { transform: translateX(-50%); } }
+  .hero p.lede { max-width: 54ch; margin: 24px auto 0; color: var(--muted); font-size: var(--fs-md); line-height: 1.6; }
+  .hero .cta { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
 
   /* Section heads */
-  section { padding: 110px 0; position: relative; }
-  .head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+  section { padding: var(--section) 0; position: relative; }
+  section + section { border-top: 1px solid rgba(255,255,255,.05); }
+  .head { max-width: 720px; margin: 0 0 48px; }
   .eyebrow {
-    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--sky);
-    padding: 6px 14px; border-radius: 999px; background: rgba(41,52,255,.12); border: 1px solid var(--line-blue);
-    margin-bottom: 18px;
+    display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--sky); margin-bottom: 14px;
   }
-  .head h2 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.15; }
-  .head p { color: var(--muted); margin-top: 14px; font-size: 17px; }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--sky); }
+  .head h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; }
+  .head p { color: var(--muted); margin-top: 12px; font-size: var(--fs-md); max-width: 60ch; }
 
   /* Cards */
   .card {
@@ -145,74 +151,74 @@
   }
 
   /* Bento stats */
-  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
-  .bento .card { padding: 26px; text-align: left; }
-  .bento b { display: block; font-family: var(--head); font-size: 40px; font-weight: 500; line-height: 1; }
-  .bento b small { font-size: 22px; color: var(--sky); }
-  .bento span { display: block; margin-top: 10px; color: var(--muted); font-size: 14px; }
-  .bento em { display: block; margin-bottom: 14px; font-style: normal; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--sky); }
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 72px; }
+  .bento .card { padding: 24px; text-align: left; }
+  .bento b { display: block; font-family: var(--head); font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .bento b small { font-size: var(--fs-lg); color: var(--sky); font-weight: 500; }
+  .bento span { display: block; margin-top: 10px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
+  .bento em { display: block; margin-bottom: 14px; font-style: normal; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--sky); }
 
   /* Projects */
   .projects { display: grid; gap: 22px; }
   .project { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0; }
-  .project .body { padding: 38px; }
-  .project .num { font-family: var(--mono); font-size: 12px; color: var(--sky); letter-spacing: .04em; }
-  .project h3 { font-size: 26px; line-height: 1.25; margin: 10px 0 14px; }
+  .project .body { padding: 36px; }
+  .project .num { font-family: var(--mono); font-size: var(--fs-xs); color: var(--sky); letter-spacing: .08em; }
+  .project h3 { font-size: var(--fs-xl); line-height: 1.2; margin: 10px 0 20px; }
   .project p { color: var(--muted); font-size: 15px; }
   .project p + p { margin-top: 12px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .tag {
-    font-size: 12.5px; color: rgba(255,255,255,.8); padding: 6px 12px; border-radius: 999px;
+    font-size: var(--fs-xs); color: rgba(255,255,255,.82); padding: 5px 11px; border-radius: 999px;
     background: rgba(255,255,255,.04); border: 1px solid var(--line);
   }
   .project .links { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
-  .project .links .btn { padding: 10px 16px; font-size: 14px; }
+  .project .links .btn { padding: 10px 16px; font-size: var(--fs-sm); }
   .project .side {
-    padding: 30px; display: flex; flex-direction: column; gap: 14px;
-    border-left: 1px solid var(--line); background: rgba(0,0,0,.25);
+    padding: 28px; border-left: 1px solid var(--line); background: rgba(0,0,0,.25);
   }
+  .project.card { overflow: clip; } /* hidden would stop the sticky side panel */
+  .side-inner { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 14px; }
   .panel { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: rgba(255,255,255,.02); position: relative; z-index: 1; }
-  .panel h4 { font-size: 11px; font-weight: 600; letter-spacing: .12em; color: var(--dim); text-transform: uppercase; margin-bottom: 12px; }
-  .panel ul { list-style: none; display: grid; gap: 9px; font-size: 14px; }
+  .panel h4 { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .1em; color: var(--dim); text-transform: uppercase; margin-bottom: 12px; }
+  .panel ul { list-style: none; display: grid; gap: 10px; font-size: var(--fs-sm); line-height: 1.5; }
   .panel li { display: flex; gap: 10px; align-items: flex-start; }
   .panel li small { color: var(--muted); }
-  .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; }
+  .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; }
   .dot.ok { background: var(--ok); box-shadow: 0 0 8px rgba(74,222,128,.6); }
   .dot.pending { background: var(--pending); box-shadow: 0 0 8px rgba(251,191,36,.5); }
   .attack { display: flex; flex-wrap: wrap; gap: 6px; }
-  .attack code { font-family: var(--mono); font-size: 12px; color: #c7cdff; background: rgba(41,52,255,.16); border: 1px solid var(--line-blue); padding: 3px 8px; border-radius: 6px; }
-  .metric { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .attack code { font-family: var(--mono); font-size: var(--fs-xs); color: #c7cdff; background: rgba(41,52,255,.16); border: 1px solid var(--line-blue); padding: 3px 8px; border-radius: 6px; }
+  .metric { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-sm); padding: 8px 0; border-bottom: 1px dashed var(--line); }
   .metric:last-child { border-bottom: 0; }
   .metric span { color: var(--muted); }
   .metric b { font-family: var(--mono); font-weight: 500; white-space: nowrap; }
 
   /* Earlier labs */
-  .earlier { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 22px; }
-  .mini { padding: 24px; display: flex; flex-direction: column; transition: border-color .2s; }
-  .mini:hover { border-color: var(--line-blue); }
-  .mini h3 { font-size: 16px; line-height: 1.35; margin-bottom: 8px; }
-  .mini p { color: var(--muted); font-size: 14px; flex: 1; }
-  .mini span { display: block; margin-top: 14px; font-size: 12.5px; color: var(--sky); }
-  .sub-label { text-align: center; color: var(--dim); font-size: 13px; letter-spacing: .12em; font-weight: 600; margin-top: 70px; }
+  .earlier { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .mini { padding: 22px 24px; display: grid; gap: 6px; align-content: start; transition: border-color .2s, transform .2s; }
+  .mini:hover { border-color: var(--line-blue); transform: translateY(-2px); }
+  .earlier .mini:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mini h3 { font-size: var(--fs-base); line-height: 1.35; position: relative; z-index: 1; }
+  .mini p { color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; position: relative; z-index: 1; }
+  .mini span { display: block; margin-top: 6px; font-family: var(--mono); font-size: var(--fs-xs); color: var(--sky); position: relative; z-index: 1; }
+  .sub-label { font-family: var(--mono); color: var(--dim); font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; margin-top: 64px; }
 
   /* Benefits / approach */
   .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .benefit { padding: 30px; }
+  .benefit { padding: 28px; }
   .benefit .icon {
     width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 20px;
     background: var(--navy); border: 1px solid var(--line-blue); box-shadow: 0 6px 24px rgba(17,0,255,.25);
-    font-family: var(--mono); font-size: 15px; color: #c7cdff;
+    color: #c7cdff; position: relative; z-index: 1;
   }
-  .benefit h3 { font-size: 18px; margin-bottom: 10px; }
-  .benefit p { color: var(--muted); font-size: 15px; }
+  .benefit .icon svg { width: 20px; height: 20px; }
+  .benefit h3 { font-size: var(--fs-md); margin-bottom: 8px; position: relative; z-index: 1; }
+  .benefit p { color: var(--muted); font-size: 15px; position: relative; z-index: 1; }
 
-  .marquee { margin-top: 48px; display: grid; gap: 14px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .marquee .row { display: flex; gap: 14px; width: max-content; animation: scroll 40s linear infinite; }
-  .marquee .row.rev { animation-direction: reverse; }
-  .marquee .row span {
-    font-size: 14px; color: rgba(255,255,255,.75); padding: 10px 18px; border-radius: 999px; white-space: nowrap;
-    background: linear-gradient(180deg, #0b1024, #05070f); border: 1px solid var(--line);
-  }
+  .covered { margin-top: 40px; }
+  .covered .label-sm { margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: var(--fs-sm); color: rgba(255,255,255,.8); padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
 
   /* About */
   .about { display: grid; grid-template-columns: 380px 1fr; grid-template-areas: "photo intro" "photo facts"; gap: 16px; }
@@ -236,8 +242,8 @@
   .photo figcaption span { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
   .live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px rgba(74,222,128,.8); }
   .about .intro { padding: 38px; }
-  .about .intro h3 { font-size: 28px; margin-bottom: 16px; }
-  .about .intro p { color: var(--muted); font-size: 16px; }
+  .about .intro h3 { font-size: var(--fs-xl); margin-bottom: 16px; position: relative; z-index: 1; }
+  .about .intro p { color: var(--muted); font-size: var(--fs-base); position: relative; z-index: 1; }
   .about .intro p + p { margin-top: 14px; }
   .about .side { display: grid; gap: 16px; }
   .about .side .card { padding: 26px; }
@@ -246,24 +252,25 @@
   .edu p { color: var(--muted); font-size: 14px; }
   .edu b { font-family: var(--head); font-size: 30px; font-weight: 500; line-height: 1; }
   .edu b small { display: block; font-family: var(--sans); font-size: 12px; color: var(--dim); font-weight: 400; text-align: right; margin-top: 4px; }
-  .label-sm { font-size: 11px; font-weight: 600; letter-spacing: .12em; color: var(--dim); text-transform: uppercase; margin-bottom: 14px; position: relative; z-index: 1; }
+  .label-sm { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .1em; color: var(--dim); text-transform: uppercase; margin-bottom: 14px; position: relative; z-index: 1; }
   .certs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; z-index: 1; }
   .cert { display: flex; gap: 10px; align-items: center; font-size: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
   .cert i { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--blue); display: grid; place-items: center; font-style: normal; font-size: 12px; box-shadow: 0 2px 10px var(--blue-glow); }
 
   /* Skills comparison-style */
-  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .skills .card { padding: 26px; }
-  .skills h3 { font-size: 16px; color: var(--sky); margin-bottom: 14px; position: relative; z-index: 1; }
-  .skills ul { list-style: none; display: grid; gap: 10px; font-size: 15px; color: rgba(255,255,255,.82); position: relative; z-index: 1; }
-  .skills li::before { content: "✓"; color: var(--blue); margin-right: 10px; font-weight: 600; }
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .skills .card { padding: 24px; }
+  .skills h3 { font-size: var(--fs-base); margin-bottom: 14px; position: relative; z-index: 1; }
+  .skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+  .skills li { font-size: var(--fs-sm); color: rgba(255,255,255,.85); padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
 
   /* CTA */
-  .final { text-align: center; padding: 140px 0 120px; position: relative; overflow: hidden; }
+  .final { text-align: center; padding: 128px 0 112px; position: relative; overflow: hidden; }
+  .final .eyebrow::before { display: none; }
   .final .beams { background: radial-gradient(ellipse 40% 60% at 50% 100%, rgba(20,40,180,.55), transparent 70%); }
   .final .beams::before { mask-image: radial-gradient(ellipse 45% 80% at 50% 100%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 45% 80% at 50% 100%, #000 20%, transparent 75%); }
-  .final h2 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.1; }
-  .final p { color: var(--muted); max-width: 52ch; margin: 18px auto 36px; font-size: 17px; }
+  .final h2 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; letter-spacing: -0.035em; }
+  .final p { color: var(--muted); max-width: 52ch; margin: 18px auto 32px; font-size: var(--fs-md); }
   .final .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
   footer { border-top: 1px solid var(--line); padding: 30px 0; font-size: 14px; color: var(--dim); }
@@ -272,48 +279,50 @@
   footer a:hover { color: var(--text); }
 
   /* Reveal */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
-    .strip-track, .marquee .row { animation: none; }
+    html { scroll-behavior: auto; }
+    .btn, .mini, .wu { transition: none; }
   }
 
-  .socials { display: flex; gap: 22px; justify-content: center; margin-top: 22px; font-size: 14px; color: var(--muted); }
+  .socials { display: flex; gap: 24px; justify-content: center; margin-top: 24px; font-size: var(--fs-sm); color: var(--muted); }
   .socials a:hover { color: var(--text); }
   .intro-cta { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; position: relative; z-index: 1; }
   .facts { padding: 30px; }
-  .fact { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; position: relative; z-index: 1; }
+  .fact { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: var(--fs-sm); position: relative; z-index: 1; }
   .fact:last-child { border-bottom: 0; }
   .fact span { color: var(--dim); }
   .fact b { font-weight: 500; }
 
-  .timeline { position: relative; max-width: 880px; margin: 0 auto; display: grid; gap: 22px; }
+  .timeline { position: relative; max-width: 960px; margin: 0; display: grid; gap: 22px; }
   .timeline::before { content: ""; position: absolute; left: 170px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--blue), transparent); }
   .tl-item { display: grid; grid-template-columns: 150px 1fr; gap: 40px; position: relative; }
   .tl-item::before { content: ""; position: absolute; left: 165px; top: 30px; width: 11px; height: 11px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 12px var(--blue-glow); }
   .tl-date { font-family: var(--mono); font-size: 13px; color: var(--sky); padding-top: 26px; text-align: right; }
   .tl-card { padding: 26px 30px; }
   .tl-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
-  .tl-top h3 { font-size: 20px; }
-  .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(41,52,255,.16); border: 1px solid var(--line-blue); color: #c7cdff; }
-  .tl-org { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .tl-top h3 { font-size: var(--fs-lg); }
+  .badge { font-size: var(--fs-xs); padding: 4px 10px; border-radius: 999px; background: rgba(41,52,255,.16); border: 1px solid var(--line-blue); color: #c7cdff; }
+  .tl-org { color: var(--muted); font-size: 15px; margin: 2px 0 18px; position: relative; z-index: 1; }
   .tl-card ul { margin: 14px 0 0 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; position: relative; z-index: 1; }
   .tl-card .tags { position: relative; z-index: 1; }
 
   .writeups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .wu { padding: 26px; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
   .wu:hover { border-color: var(--line-blue); transform: translateY(-2px); }
-  .wu-type { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sky); }
-  .wu h3 { font-size: 17px; line-height: 1.35; margin: 10px 0 8px; }
-  .wu p { color: var(--muted); font-size: 14px; flex: 1; }
-  .wu-more { margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .wu-type { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--sky); }
+  .wu h3 { font-size: var(--fs-md); line-height: 1.3; margin: 10px 0 8px; }
+  .wu p { color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; flex: 1; }
+  .wu-more { margin-top: 16px; font-size: var(--fs-sm); font-weight: 500; color: var(--sky); }
+  .wu > * { position: relative; z-index: 1; }
 
-  .credentials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .cred { padding: 22px 24px; display: flex; gap: 16px; align-items: center; }
+  .credentials { display: flex; flex-wrap: wrap; gap: 16px; }
+  .cred { padding: 22px 24px; display: flex; gap: 16px; align-items: center; flex: 1 1 calc(33.333% - 11px); }
   .cred i { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: 14px; background: var(--navy); border: 1px solid var(--line-blue); color: #c7cdff; position: relative; z-index: 1; }
-  .cred h3 { font-size: 15.5px; line-height: 1.35; position: relative; z-index: 1; }
-  .cred p { color: var(--muted); font-size: 13.5px; position: relative; z-index: 1; }
+  .cred h3 { font-size: 15px; line-height: 1.35; position: relative; z-index: 1; }
+  .cred p { color: var(--muted); font-size: var(--fs-sm); position: relative; z-index: 1; }
 
   @media (max-width: 920px) {
     .writeups, .credentials { grid-template-columns: repeat(2, 1fr); }
@@ -328,7 +337,7 @@
 
   .star { display: grid; gap: 12px; margin: 4px 0 0; position: relative; z-index: 1; }
   .star > div { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: baseline; }
-  .star dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding-top: 2px; }
+  .star dt { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding-top: 2px; }
   .star dd { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
   .star .result { margin-top: 2px; padding: 14px 16px; border-radius: 12px; background: rgba(41,52,255,.10); border: 1px solid var(--line-blue); }
   .star .result dt { color: var(--sky); }
@@ -362,13 +371,21 @@
     .photo { max-width: 420px; width: 100%; margin: 0 auto; aspect-ratio: 1; }
     .project .side { border-left: 0; border-top: 1px solid var(--line); }
     .project .body { padding: 28px; }
-    .earlier, .skills { grid-template-columns: repeat(2, 1fr); }
     .benefits { grid-template-columns: 1fr; }
-    section { padding: 80px 0; }
+    .skills, .earlier { grid-template-columns: 1fr; }
+    .side-inner { position: static; }
+    .cred { flex-basis: calc(50% - 8px); }
+    :root { --section: 72px; }
   }
   @media (max-width: 560px) {
-    .earlier, .skills, .certs { grid-template-columns: 1fr; }
-    .hero { padding-top: 140px; }
+    .certs { grid-template-columns: 1fr; }
+    .cred { flex-basis: 100%; }
+    .hero { padding-top: 128px; }
+    .hero p.lede { font-size: var(--fs-base); }
+    .bento b { font-size: 36px; }
+    .bento .card { padding: 20px; }
+    .project .body, .project .side, .about .intro, .facts, .tl-card { padding: 22px; }
+    :root { --section: 64px; }
     .pill .avatars { display: none; }
     .logo { font-size: 15px; white-space: nowrap; gap: 8px; }
     .logo-mark { width: 26px; height: 26px; font-size: 11px; }
@@ -377,8 +394,9 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
+<nav aria-label="Main">
   <div class="wrap">
     <a href="#" class="logo"><span class="logo-mark">SN</span>Sai Nikhith Atmakuri</a>
     <div class="nav-links">
@@ -428,13 +446,6 @@
       <a href="https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
 
-    <div class="strip">
-      <div class="strip-track">
-        <span>Microsoft Sentinel</span><span>Splunk</span><span>Wazuh</span><span>Sigma</span><span>Defender XDR</span><span>Sysmon</span><span>Entra ID</span><span>MITRE ATT&amp;CK</span>
-        <span>Microsoft Sentinel</span><span>Splunk</span><span>Wazuh</span><span>Sigma</span><span>Defender XDR</span><span>Sysmon</span><span>Entra ID</span><span>MITRE ATT&amp;CK</span>
-      </div>
-    </div>
-
     <div class="bento">
       <div class="card reveal"><em>At work</em><b>111<small>/111</small></b><span>malicious API inputs refused, with no data changed</span></div>
       <div class="card reveal"><em>At work</em><b>187</b><span>automated tests across two apps, including auth and injection cases</span></div>
@@ -444,10 +455,11 @@
   </div>
 </header>
 
+<main id="main">
 <section id="about">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">01 · ABOUT</span>
+      <span class="eyebrow">01 · About</span>
       <h2>The person behind it</h2>
     </div>
     <div class="about">
@@ -457,8 +469,8 @@
       </figure>
       <div class="card intro reveal">
         <h3>Hi, I'm Sai Nikhith Atmakuri.</h3>
-        <p>I'm a cybersecurity analyst with a Master's in Computer Science from Florida Atlantic University and a Security Analyst at DestinationNova Corp., where I threat-model and security-test apps that handle sensitive personal data. I started in security research, researching CVEs and exploitation trends, then moved through network analysis and log investigations into detection engineering.</p>
-        <p>Today I write detections as code, test them against real and synthetic telemetry, triage alerts with a human in the loop, and write incident reports clear enough that the next analyst can act on them.</p>
+        <p>I'm a Security Analyst at DestinationNova Corp. with a Master's in Computer Science from Florida Atlantic University. At work I threat-model and attack-test apps that handle sensitive personal data before they launch. I started in security research, tracking CVEs and exploitation trends, then moved through network analysis and log investigation into detection engineering.</p>
+        <p>In my lab I write detections as code, test them against simulated attacks, triage alerts with a human in the loop, and write incident reports clear enough that the next analyst can act on them.</p>
         <div class="intro-cta">
           <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
           <a class="btn btn-navy" href="https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -480,7 +492,7 @@
 <section id="experience">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">02 · EXPERIENCE</span>
+      <span class="eyebrow">02 · Experience</span>
       <h2>My journey</h2>
       <p>Work and education that shaped how I approach security.</p>
     </div>
@@ -526,7 +538,7 @@
 <section id="work">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">03 · PROJECTS</span>
+      <span class="eyebrow">03 · Projects</span>
       <h2>From rule to incident report</h2>
       <p>Four labs that cover the full path: write the detection, test it, deploy it, triage the alert, investigate the incident.</p>
     </div>
@@ -548,7 +560,7 @@
             <a class="btn btn-primary" href="https://github.com/Nikhith-ni7/detection-as-code-pipeline" target="_blank" rel="noopener">View repository ↗</a>
           </div>
         </div>
-        <div class="side">
+        <div class="side"><div class="side-inner">
           <div class="panel"><h4>ATT&amp;CK coverage</h4><div class="attack">
             <code>T1059.001</code><code>T1204.004</code><code>T1218.005</code><code>T1218.011</code><code>T1105</code><code>T1003.001</code><code>T1053.005</code><code>T1098.007</code><code>T1562.001</code><code>T1558.003</code><code>T1490</code>
           </div></div>
@@ -557,7 +569,7 @@
             <li><span class="dot pending"></span><div>Captured attack telemetry from lab VM <small>being collected</small></div></li>
             <li><span class="dot pending"></span><div>False-positive baseline <small>being collected</small></div></li>
           </ul></div>
-        </div>
+        </div></div>
       </article>
 
       <article class="card project reveal">
@@ -576,7 +588,7 @@
             <a class="btn btn-navy" href="https://github.com/Nikhith-ni7/sentinel-identity-detection-lab/blob/main/incident-report.md" target="_blank" rel="noopener">Incident report</a>
           </div>
         </div>
-        <div class="side">
+        <div class="side"><div class="side-inner">
           <div class="panel"><h4>ATT&amp;CK coverage</h4><div class="attack">
             <code>T1110.003</code><code>T1621</code><code>T1078.004</code><code>T1114.003</code><code>T1564.008</code>
           </div></div>
@@ -585,7 +597,7 @@
             <li><span class="dot ok"></span><div>All 7 queries verified in Azure Monitor Logs</div></li>
             <li><span class="dot pending"></span><div>Live connector and containment run <small>pending</small></div></li>
           </ul></div>
-        </div>
+        </div></div>
       </article>
 
       <article class="card project reveal">
@@ -603,7 +615,7 @@
             <a class="btn btn-primary" href="https://github.com/Nikhith-ni7/ai-assisted-alert-triage" target="_blank" rel="noopener">View repository ↗</a>
           </div>
         </div>
-        <div class="side">
+        <div class="side"><div class="side-inner">
           <div class="panel"><h4>Benchmark · 25 hard cases</h4>
             <div class="metric"><span>Decision rules</span><b>19/25 (76%)</b></div>
             <div class="metric"><span>Malicious cases called benign</span><b>0</b></div>
@@ -613,7 +625,7 @@
           <div class="panel"><h4>Evidence</h4><ul>
             <li><span class="dot ok"></span><div>Real Sysmon alert from a Windows 11 endpoint triaged end to end</div></li>
           </ul></div>
-        </div>
+        </div></div>
       </article>
 
       <article class="card project reveal">
@@ -632,18 +644,18 @@
             <a class="btn btn-navy" href="https://github.com/Nikhith-ni7/ransomware-precursor-investigation/blob/main/IR-report.md" target="_blank" rel="noopener">IR report</a>
           </div>
         </div>
-        <div class="side">
+        <div class="side"><div class="side-inner">
           <div class="panel"><h4>ATT&amp;CK coverage</h4><div class="attack"><code>T1558.003</code><code>T1649</code><code>T1490</code></div></div>
           <div class="panel"><h4>Evidence</h4><ul>
             <li><span class="dot ok"></span><div>Deletion detections verified on recorded exercise events</div></li>
             <li><span class="dot ok"></span><div>Live benign control from the Windows 11 VM</div></li>
             <li><span class="dot pending"></span><div>Real DC and CA telemetry <small>pending</small></div></li>
           </ul></div>
-        </div>
+        </div></div>
       </article>
     </div>
 
-    <div class="sub-label reveal">EARLIER LABS</div>
+    <h3 class="sub-label reveal">Earlier labs</h3>
     <div class="earlier">
       <a class="card mini reveal" href="https://github.com/Nikhith-ni7/Backdoor-HTTPS-Attack" target="_blank" rel="noopener">
         <h3>Backdoor HTTPS attack, red to blue</h3>
@@ -667,7 +679,7 @@
 <section id="writeups">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">04 · WRITE-UPS</span>
+      <span class="eyebrow">04 · Write-ups</span>
       <h2>Reports &amp; write-ups</h2>
       <p>Incident reports and lab guides from my projects, written for the analyst who reads them next.</p>
     </div>
@@ -697,23 +709,19 @@
 <section id="approach">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">05 · APPROACH</span>
-      <h2>How I build detections</h2>
-      <p>Three habits that run through every project.</p>
+      <span class="eyebrow">05 · Approach</span>
+      <h2>How I work</h2>
+      <p>Three habits that run through my job and every project.</p>
     </div>
     <div class="benefits">
-      <div class="card benefit reveal"><div class="icon">✓</div><h3>Test every rule</h3><p>Each detection ships with positive and tricky negative cases, and CI blocks anything that regresses. A rule without a test is a guess.</p></div>
-      <div class="card benefit reveal"><div class="icon">◐</div><h3>Separate verified from pending</h3><p>Every project marks which results are verified and which are still pending. Synthetic data is labelled as synthetic, and known limits and evasions are written down.</p></div>
-      <div class="card benefit reveal"><div class="icon">⌘</div><h3>Keep the analyst in control</h3><p>Automation drafts and advises, and a person decides. Containment is allow-listed and dry-run by default, and models can't record a verdict.</p></div>
+      <div class="card benefit reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/></svg></div><h3>Test every control</h3><p>Detections ship with positive and tricky negative cases, and app defenses ship with attack tests. CI blocks anything that regresses. A control without a test is a guess.</p></div>
+      <div class="card benefit reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Separate verified from pending</h3><p>Every project marks which results are verified and which are still pending. Synthetic data is labelled as synthetic, and known limits and evasions are written down.</p></div>
+      <div class="card benefit reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Keep the analyst in control</h3><p>Automation drafts and advises, and a person decides. Containment is allow-listed and dry-run by default, and models can't record a verdict.</p></div>
     </div>
-    <div class="marquee">
-      <div class="row">
-        <span>Password spray</span><span>MFA fatigue</span><span>Impossible travel</span><span>Kerberoasting</span><span>AD CS ESC1</span><span>LSASS dumping</span><span>ClickFix</span><span>Shadow copy deletion</span>
-        <span>Password spray</span><span>MFA fatigue</span><span>Impossible travel</span><span>Kerberoasting</span><span>AD CS ESC1</span><span>LSASS dumping</span><span>ClickFix</span><span>Shadow copy deletion</span>
-      </div>
-      <div class="row rev">
-        <span>Defender tampering</span><span>Inbox rule abuse</span><span>LOLBins</span><span>Scheduled task persistence</span><span>Prompt-injection defense</span><span>Session revocation</span><span>Alert enrichment</span>
-        <span>Defender tampering</span><span>Inbox rule abuse</span><span>LOLBins</span><span>Scheduled task persistence</span><span>Prompt-injection defense</span><span>Session revocation</span><span>Alert enrichment</span>
+    <div class="covered reveal">
+      <div class="label-sm">Attacks I've written detections or defenses for</div>
+      <div class="chips">
+        <span>Password spray</span><span>MFA fatigue</span><span>Impossible travel</span><span>Inbox rule abuse</span><span>Kerberoasting</span><span>AD CS ESC1</span><span>LSASS dumping</span><span>ClickFix</span><span>LOLBins</span><span>Scheduled task persistence</span><span>Defender tampering</span><span>Shadow copy deletion</span><span>NoSQL injection</span><span>Prompt injection</span><span>Account enumeration</span>
       </div>
     </div>
   </div>
@@ -722,7 +730,7 @@
 <section id="skills">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">06 · TOOLKIT</span>
+      <span class="eyebrow">06 · Toolkit</span>
       <h2>Skills &amp; tools</h2>
     </div>
     <div class="skills">
@@ -741,7 +749,7 @@
 <section id="credentials">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">07 · CREDENTIALS</span>
+      <span class="eyebrow">07 · Credentials</span>
       <h2>Certifications</h2>
     </div>
     <div class="credentials">
@@ -757,7 +765,7 @@
 <section class="final" id="contact">
   <div class="beams"></div>
   <div class="wrap reveal">
-    <span class="eyebrow">08 · WHAT'S NEXT</span>
+    <span class="eyebrow">08 · What's next</span>
     <h2>Get in touch</h2>
     <p>I'm looking for SOC analyst, security analyst and detection engineering roles, and I'm willing to relocate. Whether you have a role, a question or just want to talk detection, my inbox is open.</p>
     <div class="cta">
@@ -767,6 +775,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -797,6 +806,20 @@
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   document.querySelectorAll('.mobile-menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  // Highlight the nav link for the section in view
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => {
+        const on = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((a) => { const t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
 </script>
 </body>
 </html>
