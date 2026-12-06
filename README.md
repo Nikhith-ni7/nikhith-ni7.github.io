@@ -2,9 +2,9 @@
 
 # Sai Nikhith Atmakuri
 
-### Security Analyst · SOC Operations · Detection Engineering
+### Security Analyst · Application Security · Detection Engineering
 
-I write detections as code and test them against real and synthetic attack data before they reach a SIEM.
+I build defenses, then attack them: threat modelling and attack-testing apps at work, and writing SIEM detections tested against simulated attacks in my lab.
 
 [![Live site](https://img.shields.io/badge/Live_site-nikhith--ni7.github.io-2934ff?style=for-the-badge)](https://nikhith-ni7.github.io)
 [![Resume](https://img.shields.io/badge/Resume-PDF-031457?style=for-the-badge)](https://nikhith-ni7.github.io/resume.pdf)
@@ -21,7 +21,7 @@ I write detections as code and test them against real and synthetic attack data 
 
 ## About
 
-I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic University (Aug 2024 – May 2026, GPA 3.93)**, certified in **CompTIA Security+** and **Microsoft SC-200**. My work covers SOC operations and detection engineering: building SIEM detections mapped to MITRE ATT&CK, testing them in CI, triaging alerts with a human in the loop, and writing incident reports the next analyst can act on.
+I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic University (Aug 2024 – May 2026, GPA 3.93)**, certified in **CompTIA Security+** and **Microsoft SC-200**. At DestinationNova I threat-model and attack-test web apps before launch (111/111 malicious inputs refused, 187 automated tests, 0 known production dependency vulnerabilities). In my lab I work on SOC operations and detection engineering: building SIEM detections mapped to MITRE ATT&CK, testing them in CI, triaging alerts with a human in the loop, and writing incident reports the next analyst can act on.
 
 **Open to:** SOC Analyst · Security Analyst · Detection Engineer roles · willing to relocate
 
@@ -40,6 +40,7 @@ I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic 
 
 | Area | Tools and techniques |
 | --- | --- |
+| Application security | STRIDE threat modelling, API injection and fuzz testing, OAuth 2.0 / OIDC (PKCE), TOTP MFA, CSP, Firebase security rules |
 | SIEM & XDR | Microsoft Sentinel, Microsoft Defender XDR, Splunk, Wazuh |
 | Detection engineering | Sigma, KQL, Splunk SPL, MITRE ATT&CK, detection-as-code |
 | Security operations | Alert triage, incident response, threat hunting, IOC enrichment, SOAR |
@@ -61,7 +62,7 @@ I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic 
 | Section | Contents |
 | --- | --- |
 | About | Background, quick facts, resume and LinkedIn |
-| Experience | Work history and education timeline |
+| Experience | Work history in STAR format and education timeline |
 | Projects | Four detection projects with ATT&CK coverage and verified results, plus earlier labs |
 | Write-ups | Incident reports and lab guides |
 | Skills & Credentials | Toolkit and certifications |

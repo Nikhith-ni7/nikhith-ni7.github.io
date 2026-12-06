@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sai Nikhith Atmakuri | Detection Engineering Portfolio</title>
-<meta name="description" content="Detection engineering and SOC projects by Sai Nikhith Atmakuri: Sigma detection-as-code, Microsoft Sentinel identity detections, AI-assisted alert triage, and ransomware precursor investigation.">
+<title>Sai Nikhith Atmakuri | Security Analyst Portfolio</title>
+<meta name="description" content="Security Analyst portfolio of Sai Nikhith Atmakuri: application security testing and threat modelling at work, plus detection engineering projects: Sigma detection-as-code, Microsoft Sentinel identity detections, AI-assisted alert triage, and ransomware precursor investigation.">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <meta name="theme-color" content="#000000">
 <meta name="author" content="Sai Nikhith Atmakuri">
 <link rel="canonical" href="https://nikhith-ni7.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nikhith-ni7.github.io/">
-<meta property="og:title" content="Sai Nikhith Atmakuri | Security Analyst &amp; Detection Engineering">
+<meta property="og:title" content="Sai Nikhith Atmakuri | Security Analyst: AppSec &amp; Detection Engineering">
 <meta property="og:description" content="Detection engineering and SOC portfolio: Sigma detection-as-code, Microsoft Sentinel identity detections, AI-assisted alert triage and ransomware precursor investigation.">
 <meta property="og:image" content="https://nikhith-ni7.github.io/images/profile.jpg">
 <meta name="twitter:card" content="summary">
@@ -150,6 +150,7 @@
   .bento b { display: block; font-family: var(--head); font-size: 40px; font-weight: 500; line-height: 1; }
   .bento b small { font-size: 22px; color: var(--sky); }
   .bento span { display: block; margin-top: 10px; color: var(--muted); font-size: 14px; }
+  .bento em { display: block; margin-bottom: 14px; font-style: normal; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--sky); }
 
   /* Projects */
   .projects { display: grid; gap: 22px; }
@@ -411,11 +412,11 @@
       </div>
       <span><b>Open to SOC &amp; security analyst roles</b> · willing to relocate</span>
     </div>
-    <h1><span class="grad">Detections that prove they work</span></h1>
+    <h1><span class="grad">I build defenses, then attack them</span></h1>
     <p class="lede">
-      I'm Sai Nikhith Atmakuri, a cybersecurity analyst focused on detection engineering. I write
-      detections as code and test them against real and synthetic attack data before
-      they reach a SIEM.
+      I'm Sai Nikhith Atmakuri, a Security Analyst at DestinationNova. At work I threat-model
+      and attack-test our apps before launch. In my lab I write SIEM detections and test them
+      against simulated attacks.
     </p>
     <div class="cta">
       <a class="btn btn-primary" href="#work">View my work</a>
@@ -435,10 +436,10 @@
     </div>
 
     <div class="bento">
-      <div class="card reveal"><b>12</b><span>Sigma rules tested in CI and converted to SPL and KQL</span></div>
-      <div class="card reveal"><b>7</b><span>KQL identity detections in Microsoft Sentinel</span></div>
-      <div class="card reveal"><b>67</b><span>labelled test cases, positive and tricky negative</span></div>
-      <div class="card reveal"><b>19<small>/25</small></b><span>hard triage cases solved by rules, with no malicious alert marked benign</span></div>
+      <div class="card reveal"><em>At work</em><b>111<small>/111</small></b><span>malicious API inputs refused, with no data changed</span></div>
+      <div class="card reveal"><em>At work</em><b>187</b><span>automated tests across two apps, including auth and injection cases</span></div>
+      <div class="card reveal"><em>At work</em><b>0</b><span>known vulnerabilities in the production dependency audit</span></div>
+      <div class="card reveal"><em>In the lab</em><b>67<small>/67</small></b><span>detection test cases pass on every push (simulated data)</span></div>
     </div>
   </div>
 </header>
@@ -725,14 +726,14 @@
       <h2>Skills &amp; tools</h2>
     </div>
     <div class="skills">
+      <div class="card reveal"><h3>Application security</h3><ul><li>Threat modelling (STRIDE)</li><li>API injection &amp; fuzz testing</li><li>OAuth 2.0, OIDC &amp; PKCE</li><li>TOTP MFA &amp; account lockout</li><li>Content Security Policy</li><li>Firebase security rules</li></ul></div>
       <div class="card reveal"><h3>SIEM &amp; XDR</h3><ul><li>Microsoft Sentinel</li><li>Microsoft Defender XDR</li><li>Splunk</li><li>Wazuh</li></ul></div>
       <div class="card reveal"><h3>Detection engineering</h3><ul><li>Sigma / pySigma</li><li>KQL</li><li>SPL</li><li>MITRE ATT&amp;CK</li><li>Detection testing in CI</li></ul></div>
       <div class="card reveal"><h3>Logs &amp; telemetry</h3><ul><li>Sysmon</li><li>Windows Security log</li><li>Entra ID sign-in logs</li><li>Microsoft 365 audit logs</li><li>macOS Unified Logs</li></ul></div>
       <div class="card reveal"><h3>Identity &amp; cloud</h3><ul><li>Entra ID &amp; ID Protection</li><li>Active Directory &amp; AD CS</li><li>Azure ARM &amp; Logic Apps</li><li>Microsoft Graph</li></ul></div>
-      <div class="card reveal"><h3>Network security</h3><ul><li>Wireshark &amp; tshark</li><li>Nmap &amp; Zenmap</li><li>tcpdump &amp; packet analysis</li><li>TCP/IP, DNS, HTTP/HTTPS</li><li>ARP spoofing &amp; MitM analysis</li></ul></div>
-      <div class="card reveal"><h3>Labs &amp; offensive tools</h3><ul><li>Kali Linux</li><li>VMware &amp; UTM</li><li>Docker</li><li>Metasploit (lab red-teaming)</li><li>Linux, Windows &amp; macOS</li></ul></div>
+      <div class="card reveal"><h3>Network &amp; lab tools</h3><ul><li>Wireshark, tshark &amp; tcpdump</li><li>Nmap &amp; Zenmap</li><li>TCP/IP, DNS, HTTP/HTTPS</li><li>ARP spoofing &amp; MitM analysis</li><li>Kali Linux &amp; Metasploit (lab)</li><li>VMware, UTM &amp; Docker</li></ul></div>
       <div class="card reveal"><h3>IR, risk &amp; GRC</h3><ul><li>Incident investigation &amp; reporting</li><li>Threat hunting</li><li>Vulnerability intelligence (CVE, NVD)</li><li>NIST CSF</li><li>Risk assessment &amp; remediation</li></ul></div>
-      <div class="card reveal"><h3>Programming &amp; AI</h3><ul><li>Python</li><li>PowerShell &amp; Bash</li><li>JavaScript / TypeScript &amp; Node.js</li><li>SQL, Firebase &amp; Firestore</li><li>C++ &amp; Java</li><li>Local LLMs &amp; prompt engineering</li></ul></div>
+      <div class="card reveal"><h3>Programming &amp; AI</h3><ul><li>Python</li><li>PowerShell &amp; Bash</li><li>JavaScript / TypeScript &amp; Node.js</li><li>SQL, Firebase &amp; Firestore</li><li>C++ &amp; Java</li><li>Linux, Windows &amp; macOS</li><li>Local LLMs &amp; prompt engineering</li></ul></div>
     </div>
   </div>
 </section>
