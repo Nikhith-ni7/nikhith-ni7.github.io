@@ -21,7 +21,7 @@ I write detections as code and test them against real and synthetic attack data 
 
 ## About
 
-I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic University (GPA 3.93)**, certified in **CompTIA Security+** and **Microsoft SC-200**. My work covers SOC operations and detection engineering: building SIEM detections mapped to MITRE ATT&CK, testing them in CI, triaging alerts with a human in the loop, and writing incident reports the next analyst can act on.
+I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic University (Aug 2024 – May 2026, GPA 3.93)**, certified in **CompTIA Security+** and **Microsoft SC-200**. My work covers SOC operations and detection engineering: building SIEM detections mapped to MITRE ATT&CK, testing them in CI, triaging alerts with a human in the loop, and writing incident reports the next analyst can act on.
 
 **Open to:** SOC Analyst · Security Analyst · Detection Engineer roles · willing to relocate
 
