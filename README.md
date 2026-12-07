@@ -27,6 +27,8 @@ I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic 
 
 ## Featured projects
 
+Home-lab projects built on simulated attack data. Each repository marks which results are verified and which are still pending.
+
 | Project | What it does | Highlights | Stack |
 | --- | --- | --- | --- |
 | [**Detection-as-Code Pipeline**](https://github.com/Nikhith-ni7/detection-as-code-pipeline) | Sigma rules for Windows threats, tested in CI and converted to Splunk SPL and Microsoft KQL | 12 rules · 11 ATT&CK techniques · 67 labeled test events | Sigma, Python, GitHub Actions, SPL, KQL |
@@ -63,7 +65,7 @@ I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic 
 | --- | --- |
 | About | Background, quick facts, resume and LinkedIn |
 | Experience | Work history in STAR format and education timeline |
-| Projects | Four detection projects with ATT&CK coverage and verified results, plus earlier labs |
+| Projects | Four home-lab detection projects in STAR format, with ATT&CK coverage and verified vs. pending evidence, plus earlier labs |
 | Write-ups | Incident reports and lab guides |
 | Skills & Credentials | Toolkit and certifications |
 | Contact | Email, LinkedIn and resume download |

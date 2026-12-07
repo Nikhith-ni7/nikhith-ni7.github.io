@@ -461,7 +461,7 @@
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">01 · About</span>
-      <h2>The person behind it</h2>
+      <h2>About me</h2>
     </div>
     <div class="about">
       <figure class="photo reveal">
@@ -494,8 +494,8 @@
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">02 · Experience</span>
-      <h2>My journey</h2>
-      <p>Work and education that shaped how I approach security.</p>
+      <h2>Experience &amp; education</h2>
+      <p>Where I've done security work, and what it changed.</p>
     </div>
     <div class="timeline">
       <div class="tl-item reveal">
@@ -507,7 +507,7 @@
             <div><dt>Situation</dt><dd>DestinationNova is piloting two apps that hold highly sensitive data: a family passport app with children's records, and a web app where adults save suspicious messages and share them with one trusted reviewer.</dd></div>
             <div><dt>Task</dt><dd>Make both apps secure by design before launch, and prove it with tests rather than claims.</dd></div>
             <div><dt>Action</dt><dd>Threat-modelled the web app with STRIDE, including prompt injection for its AI feature. Moved every permission check to the server, hardened sign-in (lockout, encrypted single-use admin authenticator codes, OAuth 2.0 with PKCE, no account enumeration) and set a strict Content Security Policy. Built NoSQL-injection and fuzzing tests for the passport API.</dd></div>
-            <div class="result"><dt>Result</dt><dd><b>111 malicious inputs</b> (operator injection, path traversal, mass assignment, prototype pollution) refused with <b>no data changed</b>. <b>187 automated tests</b> passing across both apps, <b>0 vulnerabilities</b> in the production dependency audit, and database rules that deny <b>100% of direct client access</b>. Launch blockers documented for leadership sign-off.</dd></div>
+            <div class="result"><dt>Result</dt><dd>Leadership got a documented list of <b>launch blockers to sign off on</b> before either app goes live. <b>111 malicious inputs</b> (operator injection, path traversal, mass assignment, prototype pollution) were refused with <b>no data changed</b>, <b>187 automated tests</b> pass across both apps, the production dependency audit shows <b>0 known vulnerabilities</b>, and database rules deny <b>100% of direct client access</b>.</dd></div>
           </dl>
           <div class="tags"><span class="tag">Threat modelling (STRIDE)</span><span class="tag">AppSec testing</span><span class="tag">OAuth 2.0 / OIDC</span><span class="tag">Firebase</span><span class="tag">Node.js</span><span class="tag">CSP</span></div>
         </div>
@@ -541,7 +541,7 @@
     <div class="head reveal">
       <span class="eyebrow">03 · Projects</span>
       <h2>From rule to incident report</h2>
-      <p>Four labs that cover the full path: write the detection, test it, deploy it, triage the alert, investigate the incident.</p>
+      <p>Four home-lab projects that cover the full path: write the detection, test it, deploy it, triage the alert, investigate the incident. The attacks are simulated, and each project marks which results are verified and which are still pending.</p>
     </div>
 
     <div class="projects">
@@ -581,7 +581,7 @@
             <div><dt>Situation</dt><dd>Password spray, MFA fatigue and malicious inbox rules are the most common ways into Microsoft 365, and slow manual response lets an attacker keep the session.</dd></div>
             <div><dt>Task</dt><dd>Detect these identity attacks in Microsoft Sentinel and contain compromised accounts automatically, without risk of locking out real users.</dd></div>
             <div><dt>Action</dt><dd>Wrote KQL analytics rules with account and IP entity mapping, built test data with tricky negative cases, generated the deployment as ARM templates, and built a Logic App playbook that revokes sessions and disables accounts only for allow-listed users, in dry-run mode by default.</dd></div>
-            <div class="result"><dt>Result</dt><dd><b>7 of 7</b> queries returned the expected results in Azure Monitor Logs and <b>6 rules created Sentinel incidents</b>. The rules flagged every planted attack and <b>none of the benign look-alikes</b> (a user making 4 typos, a single MFA denial). The playbook uses <b>no stored secrets</b>.</dd></div>
+            <div class="result"><dt>Result</dt><dd>Against simulated attacks, <b>7 of 7</b> queries returned the expected results in Azure Monitor Logs and <b>6 rules created Sentinel incidents</b>. The rules caught every simulated attack and flagged <b>none of the benign look-alikes</b> (a user making 4 typos, a single MFA denial). The playbook uses <b>no stored secrets</b>.</dd></div>
           </dl>
           <div class="tags"><span class="tag">Microsoft Sentinel</span><span class="tag">KQL</span><span class="tag">Entra ID</span><span class="tag">Logic Apps</span><span class="tag">Microsoft Graph</span><span class="tag">ARM</span></div>
           <div class="links">
