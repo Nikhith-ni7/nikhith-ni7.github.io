@@ -6,7 +6,7 @@
 <title>Sai Nikhith Atmakuri | Security Analyst Portfolio</title>
 <meta name="description" content="Sai Nikhith Atmakuri investigates security incidents, tunes Microsoft Sentinel detections and automates SOC workflows with Azure Logic Apps.">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#09121f">
 <meta name="author" content="Sai Nikhith Atmakuri">
 <link rel="canonical" href="https://nikhith-ni7.github.io/">
 <meta property="og:type" content="website">
@@ -54,7 +54,7 @@
   p, dd, li { text-wrap: pretty; }
   ::selection { background: rgba(41,52,255,.6); color: #fff; }
   :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
-  .skip { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; border-radius: 10px; background: var(--blue); font-weight: 500; }
+  .skip { color: var(--bg); position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; border-radius: 10px; background: var(--blue); font-weight: 500; }
   .skip:focus { top: 12px; }
   [id] { scroll-margin-top: 88px; }
 
@@ -276,11 +276,12 @@
 
   footer { border-top: 1px solid var(--line); padding: 30px 0; font-size: 14px; color: var(--dim); }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  footer nav { position: static; background: none; backdrop-filter: none; display: flex; gap: 24px; }
+  footer nav { flex-wrap: wrap; position: static; background: none; backdrop-filter: none; display: flex; gap: 24px; }
   footer a:hover { color: var(--text); }
 
   /* Reveal */
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { animation: enter .35s ease-out; }
+  @keyframes enter { from { transform: translateY(8px) } }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -392,6 +393,56 @@
     .logo-mark { width: 26px; height: 26px; font-size: 11px; }
     .nav-links .btn { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
   }
+
+  :root{--bg:#09121f;--card:#0e1a29;--card-2:#112032;--line:#26384b;--text:#f5f8ff;--muted:#b4c2d4;--dim:#a4b6cb;--sky:#65efc3;--blue:#65efc3;--navy:#223247;--blue-glow:transparent}
+  body>nav,.mobile-menu{background:#09121ff5;border-bottom:1px solid var(--line)}
+  .btn,.btn:hover,.logo-mark{box-shadow:none}
+  .btn-primary,.logo-mark{color:var(--bg);font-weight:700}
+  .btn-primary:hover{background:#96ffdb;box-shadow:none}
+  .btn-navy:hover{background:#304764}
+  .card:after{display:none}
+  .hero{padding:148px 0 0;text-align:left;background:radial-gradient(ellipse at 78% 42%,#12333880,transparent 44%)}
+  .overview{display:grid;grid-template-columns:56% 34%;justify-content:space-between}
+  .portrait{grid-area:1/2/3;position:relative;margin:20px 16px 0 0;align-self:start}
+  .portrait img{display:block;width:100%;height:auto;border-radius:18px;position:relative}
+  .portrait:before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid #65efc380;border-radius:18px}
+  .availability{display:flex;align-items:center;gap:12px;color:var(--sky);font:14px var(--mono)}
+  .availability:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px #65efc315}
+  .hero h1{font-size:clamp(58px,6.4vw,80px);letter-spacing:-.045em;line-height:1;margin:22px 0 14px}
+  .role{color:var(--sky);font:600 29px var(--head)}
+  .hero p.lede{margin:18px 0 0;max-width:52ch}
+  .hero .cta,.socials{justify-content:flex-start}
+  .socials a{padding:10px 0}
+  .socials{margin-top:10px}
+  .outcomes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:46px;padding:30px 0;border-block:1px solid var(--line)}
+  .outcomes div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
+  .outcomes dd{font:600 38px var(--head);color:var(--sky)}
+  .outcomes dt{color:var(--muted);font-size:14px}
+  .about{grid-template-columns:1fr 1fr;grid-template-areas:"intro facts"}
+  .cred{flex-basis:calc(50% - 8px)}
+  .head{margin-bottom:30px}
+  .fact b{overflow-wrap:anywhere}
+  @media(max-width:920px){
+    .about{grid-template-columns:100%;grid-template-areas:"intro" "facts"}
+    .outcomes{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:720px){
+    .hero{padding-top:106px}
+    .overview{grid-template-columns:106px 1fr}
+    .portrait{grid-area:1/1;margin:0;width:82px}
+    .portrait:before{inset:6px -6px -6px 6px}
+    .summary{grid-column:1/-1}
+    .hero h1{font-size:clamp(44px,13vw,62px);margin-top:28px}
+    .role{font-size:23px}
+    .hero .cta{margin-top:24px;gap:10px}
+    .hero .btn{padding:12px 16px;font-size:14px}
+    .outcomes{margin-top:24px;gap:24px 14px}
+    .outcomes dd{font-size:32px}
+    .cred{flex-basis:100%}
+    .nav-links .btn{display:none}
+    .menu-btn{width:44px;height:44px}
+  }
+  @media(prefers-reduced-motion:reduce){.reveal.in{animation:none}}
 </style>
 </head>
 <body>
@@ -407,7 +458,7 @@
       <a href="#writeups">Write-ups</a>
       <a href="#skills">Skills</a>
       <a href="#credentials">Credentials</a>
-      <a class="btn btn-navy" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="btn btn-navy" href="#contact">Contact</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
   </div>
@@ -423,34 +474,32 @@
 </nav>
 
 <header class="hero">
-  <div class="beams"></div>
   <div class="wrap">
-    <div class="pill">
-      <div class="avatars">
-        <span style="background:#0a7a55">●</span>
-      </div>
-      <span><b>Open to SOC &amp; incident response roles</b> <span class="nowrap">· willing to relocate</span></span>
-    </div>
-    <h1><span class="grad">I investigate alerts and improve detections</span></h1>
-    <p class="lede">
-      I'm Sai Nikhith Atmakuri, a Tier 2 SOC analyst at Booz Allen Hamilton. I use Microsoft Sentinel and Defender XDR to investigate threats across federal clients’ cloud and on-premises systems.
-    </p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#work">View my work</a>
-      <a class="btn btn-navy" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
-    </div>
+    <div class="overview">
+      <div class="portrait"><img src="images/profile.jpg" alt="Sai Nikhith Atmakuri" width="800" height="800" fetchpriority="high"></div>
+      <div class="availability">Open to SOC roles</div>
+      <div class="summary">
+        <h1>Sai Nikhith<br>Atmakuri</h1>
+        <p class="role">Tier 2 SOC Analyst</p>
+        <p class="lede">I investigate security incidents for federal clients at Booz Allen Hamilton using Microsoft Sentinel and Defender XDR.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#work">View projects ↓</a>
+          <a class="btn btn-navy" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+        </div>
     <div class="socials">
       <a href="mailto:satmakuri7@gmail.com">Email</a>
       <a href="https://github.com/Nikhith-ni7" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
 
-    <div class="bento">
-      <div class="card reveal"><em>Booz Allen Hamilton</em><b>30+</b><span>KQL analytics rules developed and tuned</span></div>
-      <div class="card reveal"><em>Booz Allen Hamilton</em><b>≈35%</b><span>fewer false positives after tuning Sentinel rules</span></div>
-      <div class="card reveal"><em>Booz Allen Hamilton</em><b>≈30%</b><span>reduction in mean response time with automated playbooks</span></div>
-      <div class="card reveal"><em>HCL Technologies</em><b>50+</b><span>alerts investigated per shift across enterprise clients</span></div>
+      </div>
     </div>
+    <dl class="outcomes" aria-label="Security operations results">
+      <div><dt>KQL rules tuned</dt><dd>30+</dd></div>
+      <div><dt>Fewer false positives</dt><dd>≈35%</dd></div>
+      <div><dt>Lower mean response time</dt><dd>≈30%</dd></div>
+      <div><dt>Alerts per shift at HCL</dt><dd>50+</dd></div>
+    </dl>
   </div>
 </header>
 
@@ -462,12 +511,8 @@
       <h2>About me</h2>
     </div>
     <div class="about">
-      <figure class="photo reveal">
-        <img src="images/profile.jpg" alt="Portrait of Sai Nikhith Atmakuri" width="800" height="800" loading="lazy">
-        <figcaption><b>Sai Nikhith Atmakuri</b><span><i class="live"></i>Security Analyst · Open to work</span></figcaption>
-      </figure>
       <div class="card intro reveal">
-        <h3>Hi, I'm Sai Nikhith Atmakuri.</h3>
+        <h3>How I investigate incidents</h3>
         <p>I've spent about four years in security operations. I started at HCL Technologies, where I moved from monitoring alerts to investigating incidents for global enterprises. Today I support federal clients in a 24/7 SOC at Booz Allen Hamilton.</p>
         <p>When a sign-in looks suspicious, I compare the device, location and authentication details with the user’s history. I follow the evidence across email and endpoints, coordinate containment with the identity team and use what I learn to improve the next alert.</p>
         <div class="intro-cta">
@@ -793,7 +838,7 @@
 <script>
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
+  }, { threshold: 0 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
   const nav = document.querySelector('nav');
