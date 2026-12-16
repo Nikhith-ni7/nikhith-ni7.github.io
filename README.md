@@ -2,18 +2,17 @@
 
 # Sai Nikhith Atmakuri
 
-### Security Analyst · Application Security · Detection Engineering
+### Security Analyst · Incident Response · Detection Engineering
 
-I build defenses, then attack them: threat modelling and attack-testing apps at work, and writing SIEM detections tested against simulated attacks in my lab.
+I investigate security incidents, tune Microsoft Sentinel detections and automate incident response workflows.
 
 [![Live site](https://img.shields.io/badge/Live_site-nikhith--ni7.github.io-2934ff?style=for-the-badge)](https://nikhith-ni7.github.io)
 [![Resume](https://img.shields.io/badge/Resume-PDF-031457?style=for-the-badge)](https://nikhith-ni7.github.io/resume.pdf)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/)
-[![Email](https://img.shields.io/badge/Email-Say_hello-111111?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sainikhithatmakuri.v7@gmail.com)
+[![Email](https://img.shields.io/badge/Email-Say_hello-111111?style=for-the-badge&logo=gmail&logoColor=white)](mailto:satmakuri7@gmail.com)
 
 <br>
 
-<a href="https://nikhith-ni7.github.io"><img src="docs/screenshot-desktop.png" alt="Portfolio home page" width="820"></a>
 
 </div>
 
@@ -21,9 +20,9 @@ I build defenses, then attack them: threat modelling and attack-testing apps at 
 
 ## About
 
-I'm a Security Analyst with an **M.S. in Computer Science from Florida Atlantic University (Aug 2024 – May 2026, GPA 3.93)**, certified in **CompTIA Security+** and **Microsoft SC-200**. At DestinationNova I threat-model and attack-test web apps before launch (111/111 malicious inputs refused, 187 automated tests, 0 known production dependency vulnerabilities). In my lab I work on SOC operations and detection engineering: building SIEM detections mapped to MITRE ATT&CK, testing them in CI, triaging alerts with a human in the loop, and writing incident reports the next analyst can act on.
+I work as a Tier 2 Cyber Security Analyst at **Booz Allen Hamilton**, supporting federal clients. I developed and tuned 30+ KQL rules, reducing false positives by about 35%. Sentinel playbooks helped cut mean response time by about 30%. Previously, I investigated 50+ alerts per shift at **HCL Technologies**. I hold an M.S. in Computer Science from Florida Atlantic University.
 
-**Open to:** Security Analyst · SOC Analyst · Application Security · Detection Engineer roles · willing to relocate
+**Open to:** Security Analyst · SOC Analyst · Incident Response · Detection Engineer roles · willing to relocate
 
 ## Featured projects
 
@@ -42,7 +41,7 @@ Home-lab projects built on simulated attack data. Each repository marks which re
 
 | Area | Tools and techniques |
 | --- | --- |
-| Application security | STRIDE threat modelling, API injection and fuzz testing, OAuth 2.0 / OIDC (PKCE), TOTP MFA, CSP, Firebase security rules |
+| Security operations | Alert triage, phishing investigation, Defender for Endpoint, Sentinel playbooks, Nessus, Qualys |
 | SIEM & XDR | Microsoft Sentinel, Microsoft Defender XDR, Splunk, Wazuh |
 | Detection engineering | Sigma, KQL, Splunk SPL, MITRE ATT&CK, detection-as-code |
 | Security operations | Alert triage, incident response, threat hunting, IOC enrichment, SOAR |
@@ -56,8 +55,7 @@ Home-lab projects built on simulated attack data. Each repository marks which re
 - Microsoft Certified: Security Operations Analyst Associate (SC-200)
 - CompTIA Security+
 - Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)
-- Google Cybersecurity Professional Certificate
-- Google IT Support Professional Certificate
+- ISC2 Certified in Cybersecurity (CC)
 
 ## What's on the site
 
@@ -70,7 +68,6 @@ Home-lab projects built on simulated attack data. Each repository marks which re
 | Skills & Credentials | Toolkit and certifications |
 | Contact | Email, LinkedIn and resume download |
 
-<p align="center"><img src="docs/screenshot-mobile.png" alt="Portfolio on a phone" width="260"></p>
 
 ## Built with
 
@@ -89,7 +86,7 @@ Home-lab projects built on simulated attack data. Each repository marks which re
 ├── resume.pdf          # current resume
 ├── images/
 │   └── profile.jpg     # profile photo
-└── docs/               # screenshots used in this README
+└── docs/               # archived screenshots
 ```
 
 ## Run locally
@@ -108,7 +105,7 @@ Every push to `main` is published automatically by GitHub Pages to https://nikhi
 
 ## Contact
 
-- **Email:** [sainikhithatmakuri.v7@gmail.com](mailto:sainikhithatmakuri.v7@gmail.com)
+- **Email:** [satmakuri7@gmail.com](mailto:satmakuri7@gmail.com)
 - **LinkedIn:** [linkedin.com/in/sai-nikhith-atmakuri-204b501b1](https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/)
 - **GitHub:** [github.com/Nikhith-ni7](https://github.com/Nikhith-ni7)
 
