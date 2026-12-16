@@ -39,11 +39,11 @@ The site uses plain HTML, CSS and JavaScript. There’s no package installation 
 
 ## Publish with GitHub Pages
 
-This repository already publishes from the root of `main`.
+The [Pages workflow](.github/workflows/pages.yml) checks the public files and deploys them automatically on pushes to `main`.
 
 1. Edit [index.html](index.html) for content, styling or interactions. Replace [resume.pdf](resume.pdf) or [images/profile.jpg](images/profile.jpg) at the same path when updating those files.
 2. Preview the changes on desktop and mobile. Check the navigation, project links and résumé.
 3. Commit the changes and push to `main`, or merge a pull request into `main`. GitHub Pages deploys automatically.
 4. Check the [Pages deployment in Actions](https://github.com/Nikhith-ni7/nikhith-ni7.github.io/actions) and open the [live site](https://nikhith-ni7.github.io/) after it succeeds.
 
-If publishing stops, open **Settings → Pages → Build and deployment**. Confirm that **Deploy from a branch** is selected with **main** and **/ (root)**. The [old-site branch](https://github.com/Nikhith-ni7/nikhith-ni7.github.io/tree/old-site) is an archive.
+If publishing stops, open **Settings → Pages → Build and deployment**. Confirm that **GitHub Actions** is selected. To retry, open [Publish portfolio](https://github.com/Nikhith-ni7/nikhith-ni7.github.io/actions/workflows/pages.yml) and choose **Run workflow** on `main`. The [old-site branch](https://github.com/Nikhith-ni7/nikhith-ni7.github.io/tree/old-site) is an archive.
