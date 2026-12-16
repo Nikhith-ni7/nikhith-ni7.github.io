@@ -1,114 +1,49 @@
-<div align="center">
+# Sai Nikhith Atmakuri · Security Operations
 
-# Sai Nikhith Atmakuri
+**[Open the live portfolio](https://nikhith-ni7.github.io/)** · [View résumé (PDF)](https://nikhith-ni7.github.io/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/) · [Email](mailto:satmakuri7@gmail.com)
 
-### Security Analyst · Incident Response · Detection Engineering
+I’m a Tier 2 SOC analyst at Booz Allen Hamilton. I investigate incidents for federal clients using Microsoft Sentinel and Defender XDR. My work on 30+ KQL rules helped reduce false positives by about 35%. Sentinel playbooks helped cut mean response time by about 30%.
 
-I investigate security incidents, tune Microsoft Sentinel detections and automate incident response workflows.
+[![Desktop preview of Sai Nikhith Atmakuri’s security operations portfolio](docs/screenshot-desktop.png)](https://nikhith-ni7.github.io/)
 
-[![Live site](https://img.shields.io/badge/Live_site-nikhith--ni7.github.io-435b38?style=for-the-badge)](https://nikhith-ni7.github.io)
-[![Resume](https://img.shields.io/badge/Resume-PDF-21301e?style=for-the-badge)](https://nikhith-ni7.github.io/resume.pdf)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-35472e?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/)
-[![Email](https://img.shields.io/badge/Email-Say_hello-111111?style=for-the-badge&logo=gmail&logoColor=white)](mailto:satmakuri7@gmail.com)
+[Mobile preview](docs/screenshot-mobile.png) · [Experience](https://nikhith-ni7.github.io/#experience) · [Incident reports](https://nikhith-ni7.github.io/#writeups) · [Skills](https://nikhith-ni7.github.io/#skills) · [Certifications](https://nikhith-ni7.github.io/#credentials)
 
-<br>
+## Featured security labs
 
+These projects use simulated attacks in lab environments. Each repository documents the tests and their limitations.
 
-</div>
-
----
-
-## About
-
-I work as a Tier 2 Cyber Security Analyst at **Booz Allen Hamilton**, supporting federal clients. I developed and tuned 30+ KQL rules, reducing false positives by about 35%. Sentinel playbooks helped cut mean response time by about 30%. Previously, I investigated 50+ alerts per shift at **HCL Technologies**. I hold an M.S. in Computer Science from Florida Atlantic University.
-
-**Open to:** Security Analyst · SOC Analyst · Incident Response · Detection Engineer roles · willing to relocate
-
-## Featured projects
-
-Home-lab projects built on simulated attack data. Each repository marks which results are verified and which are still pending.
-
-| Project | What it does | Highlights | Stack |
-| --- | --- | --- | --- |
-| [**Detection-as-Code Pipeline**](https://github.com/Nikhith-ni7/detection-as-code-pipeline) | Sigma rules for Windows threats, tested in CI and converted to Splunk SPL and Microsoft KQL | 12 rules · 11 ATT&CK techniques · 67 labeled test events | Sigma, Python, GitHub Actions, SPL, KQL |
-| [**Sentinel Identity Detection Lab**](https://github.com/Nikhith-ni7/sentinel-identity-detection-lab) | KQL analytics rules for identity attacks with an automated containment playbook | 7 KQL rules · 6 validated Sentinel incidents | Microsoft Sentinel, Entra ID, Logic Apps, ARM |
-| [**AI-Assisted Alert Triage**](https://github.com/Nikhith-ni7/ai-assisted-alert-triage) | Triage dashboard for Wazuh and Sentinel alerts with enrichment and analyst review | 76% on hard benchmark · 0 malicious alerts marked benign | Python, Wazuh, Ollama, VirusTotal, AbuseIPDB |
-| [**Ransomware Precursor Investigation**](https://github.com/Nikhith-ni7/ransomware-precursor-investigation) | Detects and links Kerberoasting, AD CS ESC1 abuse and backup deletion | Full incident response report | Python, Active Directory, AD CS, Sysmon |
-
-**Earlier labs:** [Backdoor HTTPS Attack](https://github.com/Nikhith-ni7/Backdoor-HTTPS-Attack) · [macOS Authentication Failure Detection](https://github.com/Nikhith-ni7/macOS-Authentication-Failure-Detection-Lab) · [ARP Spoofing & MitM](https://github.com/Nikhith-ni7/ARP-Spoofing-Man-in-the-Middle-Attack) · [Network Recon & Vulnerability Assessment](https://github.com/Nikhith-ni7/VMware-Network-Recon-Vulnerability-Assessment) · [Home Network Security Audit](https://github.com/Nikhith-ni7/home-network-security-audit)
-
-## Skills
-
-| Area | Tools and techniques |
+| Project | What I tested |
 | --- | --- |
-| Security operations | Alert triage, phishing investigation, Defender for Endpoint, Sentinel playbooks, Nessus, Qualys |
-| SIEM & XDR | Microsoft Sentinel, Microsoft Defender XDR, Splunk, Wazuh |
-| Detection engineering | Sigma, KQL, Splunk SPL, MITRE ATT&CK, detection-as-code |
-| Security operations | Alert triage, incident response, threat hunting, IOC enrichment, SOAR |
-| Vulnerability & risk | CVE research (NVD), threat intelligence, NIST CSF, vulnerability assessment |
-| Identity & cloud | Entra ID, Active Directory, AD CS, Azure Logic Apps, ARM, Microsoft Graph |
-| Network & endpoint | Wireshark, tcpdump, Nmap, Sysmon, Windows event logs, Kali Linux |
-| Programming | Python, PowerShell, Bash, SQL, JavaScript/TypeScript |
+| [Detection-as-code pipeline](https://github.com/Nikhith-ni7/detection-as-code-pipeline) | Tested 12 Sigma rules against 67 labeled events before converting them to Splunk SPL and Microsoft KQL. |
+| [Sentinel identity detection](https://github.com/Nikhith-ni7/sentinel-identity-detection-lab) | Built seven KQL rules and confirmed that six generated incidents in Sentinel. |
+| [AI-assisted alert triage](https://github.com/Nikhith-ni7/ai-assisted-alert-triage) | The rules resolved 19 of 25 difficult cases and routed the other six to an analyst. |
+| [Ransomware precursor investigation](https://github.com/Nikhith-ni7/ransomware-precursor-investigation) | Correlated Kerberoasting, certificate abuse and backup deletion in an incident timeline. |
 
-## Certifications
+## View the live site
 
-- Microsoft Certified: Security Operations Analyst Associate (SC-200)
-- CompTIA Security+
-- Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)
-- ISC2 Certified in Cybersecurity (CC)
+Open **[nikhith-ni7.github.io](https://nikhith-ni7.github.io/)** in your browser. GitHub Pages hosts the portfolio directly. You can also use the website link in the repository’s **About** section.
 
-## What's on the site
+## Preview changes locally
 
-| Section | Contents |
-| --- | --- |
-| About | Background, quick facts, resume and LinkedIn |
-| Experience | Work history in STAR format and education timeline |
-| Projects | Four home-lab detection projects in STAR format, with ATT&CK coverage and verified vs. pending evidence, plus earlier labs |
-| Write-ups | Incident reports and lab guides |
-| Skills & Credentials | Toolkit and certifications |
-| Contact | Email, LinkedIn and resume download |
-
-
-## Built with
-
-- Hand-written **HTML and CSS** in a single `index.html`: no framework, no build step and no trackers
-- Fonts: Inter (headings and body) and JetBrains Mono (technical labels) from Google Fonts, with responsive heading sizes
-- Responsive layout tested at phone, tablet and desktop sizes, with a mobile menu and a nav that highlights the current section
-- Accessibility: skip link, visible keyboard focus, readable contrast, no auto-scrolling text and reduced-motion support
-- Open Graph tags for link previews on LinkedIn and other sites
-- Hosted for free on **GitHub Pages**
-
-## Repository structure
-
-```
-├── index.html          # the whole site: markup, styles and a small script
-├── favicon.svg         # SN monogram icon
-├── resume.pdf          # current resume
-├── images/
-│   └── profile.jpg     # profile photo
-└── docs/               # archived screenshots
-```
-
-## Run locally
+With Git and Python 3 installed, run the following commands in a terminal.
 
 ```sh
 git clone https://github.com/Nikhith-ni7/nikhith-ni7.github.io.git
 cd nikhith-ni7.github.io
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open http://localhost:8000.
+Open [the local preview](http://127.0.0.1:8000/). Save edits and refresh the page to see them. Press **Ctrl+C** in the terminal to stop the server.
 
-## Deploy
+The site uses plain HTML, CSS and JavaScript. There’s no package installation or build step. Inter and JetBrains Mono load from Google Fonts.
 
-Every push to `main` is published automatically by GitHub Pages to https://nikhith-ni7.github.io. The previous version of the site is kept on the [`old-site`](https://github.com/Nikhith-ni7/nikhith-ni7.github.io/tree/old-site) branch.
+## Publish with GitHub Pages
 
-## Contact
+This repository already publishes from the root of `main`.
 
-- **Email:** [satmakuri7@gmail.com](mailto:satmakuri7@gmail.com)
-- **LinkedIn:** [linkedin.com/in/sai-nikhith-atmakuri-204b501b1](https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/)
-- **GitHub:** [github.com/Nikhith-ni7](https://github.com/Nikhith-ni7)
+1. Edit [index.html](index.html) for content, styling or interactions. Replace [resume.pdf](resume.pdf) or [images/profile.jpg](images/profile.jpg) at the same path when updating those files.
+2. Preview the changes on desktop and mobile. Check the navigation, project links and résumé.
+3. Commit the changes and push to `main`, or merge a pull request into `main`. GitHub Pages deploys automatically.
+4. Check the [Pages deployment in Actions](https://github.com/Nikhith-ni7/nikhith-ni7.github.io/actions) and open the [live site](https://nikhith-ni7.github.io/) after it succeeds.
 
----
-
-<p align="center">© 2026 Sai Nikhith Atmakuri</p>
+If publishing stops, open **Settings → Pages → Build and deployment**. Confirm that **Deploy from a branch** is selected with **main** and **/ (root)**. The [old-site branch](https://github.com/Nikhith-ni7/nikhith-ni7.github.io/tree/old-site) is an archive.
