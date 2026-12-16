@@ -6,9 +6,9 @@
 
 I investigate security incidents, tune Microsoft Sentinel detections and automate incident response workflows.
 
-[![Live site](https://img.shields.io/badge/Live_site-nikhith--ni7.github.io-2934ff?style=for-the-badge)](https://nikhith-ni7.github.io)
-[![Resume](https://img.shields.io/badge/Resume-PDF-031457?style=for-the-badge)](https://nikhith-ni7.github.io/resume.pdf)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/)
+[![Live site](https://img.shields.io/badge/Live_site-nikhith--ni7.github.io-435b38?style=for-the-badge)](https://nikhith-ni7.github.io)
+[![Resume](https://img.shields.io/badge/Resume-PDF-21301e?style=for-the-badge)](https://nikhith-ni7.github.io/resume.pdf)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-35472e?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/)
 [![Email](https://img.shields.io/badge/Email-Say_hello-111111?style=for-the-badge&logo=gmail&logoColor=white)](mailto:satmakuri7@gmail.com)
 
 <br>
