@@ -17,12 +17,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #101811;
-    --card: #172318;
-    --card-2: #21301e;
     --line: #edffe32e;
     --accent-line: #c5eea438;
     --text: #f6f8f0;
@@ -33,12 +31,23 @@
     --surface: #ffffff12;
     --ok: #4ade80;
     --pending: #fbbf24;
-    --head: "Inter Tight", "Inter", system-ui, sans-serif;
+    --head: var(--sans);
     --sans: "Inter", system-ui, -apple-system, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
     /* type scale */
     --fs-xs: 12px; --fs-sm: 14px; --fs-base: 16px; --fs-md: 18px; --fs-lg: 22px; --fs-xl: 28px;
     --section: 96px;
+    --container: 1120px;
+    --gutter: 24px;
+    --gap: 16px;
+    --display: clamp(52px, 6.4vw, 76px);
+    --role: 29px;
+    --metric: 34px;
+    --glass: linear-gradient(125deg,#f4ffe817,#f4ffe807);
+    --edge: #edffe337;
+    --radius: 26px;
+    --shadow: inset 0 1px 0 #ffffff09,0 14px 40px #06130724;
+    --ease: cubic-bezier(.2,.75,.3,1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -48,7 +57,7 @@
     -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
   h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
   p, dd, li { text-wrap: pretty; }
   ::selection { background: rgba(146,191,106,.6); color: #fff; }
@@ -64,17 +73,8 @@
     transition: transform .15s, box-shadow .2s, background .2s;
   }
   .btn:hover { transform: translateY(-1px); }
-  .btn-primary {
-    background: var(--accent);
-    box-shadow: 0 8px 40px var(--accent-glow), inset 0 0 10px 1px rgba(255,255,255,.15), 0 0 0 1px rgba(183,224,152,.12);
-  }
-  .btn-primary:hover { box-shadow: 0 10px 50px rgba(33,55,26,.7), inset 0 0 10px 1px rgba(255,255,255,.2); }
-  .btn-surface {
-    background: var(--surface);
-    box-shadow: inset 0 0 10px 1px rgba(255,255,255,.06), 0 0 0 1px rgba(183,224,152,.25);
-  }
-  .btn-surface:hover { background: #35472e; }
-
+  .btn-primary { background:#edf5e5; color:var(--bg); font-weight:700 }
+  .btn-primary:hover { background:#dcffc2 }
   /* Nav */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 20;
@@ -95,7 +95,7 @@
   .nav-links .btn { color: var(--text); padding: 10px 18px; font-size: 14px; }
 
   /* Hero */
-  .hero { position: relative; padding: 160px 0 24px; text-align: center; overflow: hidden; }
+  .hero { position: relative; padding: 148px 0 0; text-align: left; overflow: hidden; }
   .beams {
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
@@ -108,30 +108,13 @@
     mask-image: radial-gradient(ellipse 45% 80% at 50% 0%, #000 20%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse 45% 80% at 50% 0%, #000 20%, transparent 75%);
   }
-  .pill {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: var(--fs-sm); color: var(--muted); margin-bottom: 24px;
-  }
-  .pill .avatars { display: flex; }
-  .pill .avatars span {
-    width: 26px; height: 26px; border-radius: 50%; border: 2px solid #000; margin-left: -8px;
-    display: grid; place-items: center; font-family: var(--mono); font-size: 10px; color: #fff;
-  }
-  .pill .avatars span:first-child { margin-left: 0; }
-  .pill b { color: var(--text); font-weight: 600; }
-  .nowrap { white-space: nowrap; }
-  .hero h1 { font-size: clamp(38px, 6.4vw, 72px); line-height: 1.05; letter-spacing: -0.035em; max-width: 16ch; margin: 0 auto; }
-  .hero h1 .grad {
-    background: linear-gradient(180deg, #fff 30%, #c5eea4);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .hero p.lede { max-width: 54ch; margin: 24px auto 0; color: var(--muted); font-size: var(--fs-md); line-height: 1.6; }
+  .hero p.lede { max-width: 53ch; margin: 18px 0 0; color: var(--muted); font-size: var(--fs-md); line-height: 1.6; }
   .hero .cta { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
 
   /* Section heads */
   section { padding: var(--section) 0; position: relative; }
   section + section { border-top: 1px solid rgba(255,255,255,.05); }
-  .head { max-width: 720px; margin: 0 0 48px; }
+  .head { max-width: 720px; margin: 0 0 30px; }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500;
     letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
@@ -141,23 +124,7 @@
   .head p { color: var(--muted); margin-top: 12px; font-size: var(--fs-md); max-width: 60ch; }
 
   /* Cards */
-  .card {
-    background: linear-gradient(180deg, var(--card-2), var(--card));
-    border: 1px solid var(--line); border-radius: 18px; position: relative; overflow: hidden;
-  }
-  .card::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(146,191,106,.10), transparent 70%);
-  }
-
-  /* Bento stats */
-  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 72px; }
-  .bento .card { padding: 24px; text-align: left; }
-  .bento b { display: block; font-family: var(--head); font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .bento b small { font-size: var(--fs-lg); color: var(--accent); font-weight: 500; }
-  .bento span { display: block; margin-top: 10px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
-  .bento em { display: block; margin-bottom: 14px; font-style: normal; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-
+  .card { position: relative; overflow: hidden; }
   /* Projects */
   .projects { display: grid; gap: 22px; }
   .project { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0; }
@@ -203,7 +170,7 @@
   .sub-label { font-family: var(--mono); color: var(--dim); font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; margin-top: 64px; }
 
   /* Benefits / approach */
-  .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
   .benefit { padding: 28px; }
   .benefit .icon {
     width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 20px;
@@ -220,31 +187,13 @@
   .chips span { font-size: var(--fs-sm); color: rgba(255,255,255,.8); padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
 
   /* About */
-  .about { display: grid; grid-template-columns: 380px 1fr; grid-template-areas: "photo intro" "photo facts"; gap: 16px; }
   .about .intro { grid-area: intro; }
   .about .facts { grid-area: facts; }
-  .photo {
-    grid-area: photo; position: relative; margin: 0; border-radius: 18px; overflow: hidden;
-    border: 1px solid var(--accent-line); background: var(--card);
-    box-shadow: 0 20px 60px rgba(47, 76, 34, .25), inset 0 0 0 1px rgba(255,255,255,.04);
-  }
-  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(.85) contrast(1.05); }
-  .photo::before {
-    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(22,45,25,.12) 0%, transparent 30%, transparent 55%, rgba(0,0,0,.92) 100%),
-      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(146,191,106,.1), transparent 70%);
-    mix-blend-mode: normal;
-  }
-  .photo figcaption { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 2; }
-  .photo figcaption b { display: block; font-family: var(--head); font-weight: 500; font-size: 20px; }
-  .photo figcaption span { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
-  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px rgba(74,222,128,.8); }
   .about .intro { padding: 38px; }
   .about .intro h3 { font-size: var(--fs-xl); margin-bottom: 16px; position: relative; z-index: 1; }
   .about .intro p { color: var(--muted); font-size: var(--fs-base); position: relative; z-index: 1; }
   .about .intro p + p { margin-top: 14px; }
-  .about .side { display: grid; gap: 16px; }
+  .about .side { display: grid; gap: var(--gap); }
   .about .side .card { padding: 26px; }
   .edu { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; position: relative; z-index: 1; }
   .edu h4 { font-family: var(--head); font-size: 18px; font-weight: 500; }
@@ -257,7 +206,7 @@
   .cert i { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); display: grid; place-items: center; font-style: normal; font-size: 12px; box-shadow: 0 2px 10px var(--accent-glow); }
 
   /* Skills comparison-style */
-  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
   .skills .card { padding: 24px; }
   .skills h3 { font-size: var(--fs-base); margin-bottom: 14px; position: relative; z-index: 1; }
   .skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
@@ -273,7 +222,7 @@
   .final .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
   footer { border-top: 1px solid var(--line); padding: 30px 0; font-size: 14px; color: var(--dim); }
-  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: var(--gap); flex-wrap: wrap; }
   footer nav { flex-wrap: wrap; position: static; background: none; backdrop-filter: none; display: flex; gap: 24px; }
   footer a:hover { color: var(--text); }
 
@@ -306,7 +255,7 @@
   .tl-card ul { margin: 14px 0 0 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; position: relative; z-index: 1; }
   .tl-card .tags { position: relative; z-index: 1; }
 
-  .writeups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .writeups { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
   .wu { padding: 26px; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
   .wu-type { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
   .wu h3 { font-size: var(--fs-md); line-height: 1.3; margin: 10px 0 8px; }
@@ -314,8 +263,8 @@
   .wu-more { margin-top: 16px; font-size: var(--fs-sm); font-weight: 500; color: var(--accent); }
   .wu > * { position: relative; z-index: 1; }
 
-  .credentials { display: flex; flex-wrap: wrap; gap: 16px; }
-  .cred { padding: 22px 24px; display: flex; gap: 16px; align-items: center; flex: 1 1 calc(33.333% - 11px); }
+  .credentials { display: flex; flex-wrap: wrap; gap: var(--gap); }
+  .cred { padding: 22px 24px; display: flex; gap: var(--gap); align-items: center; flex: 1 1 calc(33.333% - 11px); }
   .cred i { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: 14px; background: var(--surface); border: 1px solid var(--accent-line); color: #d4f6bb; position: relative; z-index: 1; }
   .cred h3 { font-size: 15px; line-height: 1.35; position: relative; z-index: 1; }
   .cred p { color: var(--muted); font-size: var(--fs-sm); position: relative; z-index: 1; }
@@ -361,10 +310,7 @@
 
   @media (max-width: 920px) {
 
-    .bento { grid-template-columns: repeat(2, 1fr); }
     .project { grid-template-columns: 1fr; }
-    .about { grid-template-columns: 1fr; grid-template-areas: "photo" "intro" "facts"; }
-    .photo { max-width: 420px; width: 100%; margin: 0 auto; aspect-ratio: 1; }
     .project .side { border-left: 0; border-top: 1px solid var(--line); }
     .project .body { padding: 28px; }
     .benefits { grid-template-columns: 1fr; }
@@ -376,44 +322,38 @@
   @media (max-width: 560px) {
     .certs { grid-template-columns: 1fr; }
     .cred { flex-basis: 100%; }
-    .hero { padding-top: 128px; }
-    .hero p.lede { font-size: var(--fs-base); }
-    .bento b { font-size: 36px; }
-    .bento .card { padding: 20px; }
+
     .project .body, .project .side, .about .intro, .facts, .tl-card { padding: 22px; }
     :root { --section: 64px; }
-    .pill .avatars { display: none; }
     .logo { font-size: 15px; white-space: nowrap; gap: 8px; }
     .logo-mark { width: 26px; height: 26px; font-size: 11px; }
     .nav-links .btn { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
   }
 
   body>nav,.mobile-menu{background:#101811f5;border-bottom:1px solid var(--line)}
-  .btn,.btn:hover,.logo-mark{box-shadow:none}
-  .btn-primary,.logo-mark{color:var(--bg);font-weight:700}
-  .btn-primary:hover{background:#dcffc2;box-shadow:none}
+
+  .logo-mark{color:var(--bg);box-shadow:none}
+
   .btn-surface:hover{background:#ffffff24}
-  .card:after{display:none}
-  .hero{padding:140px 0 0;text-align:left}
   .overview{display:grid;grid-template-columns:56% 34%;justify-content:space-between}
-  .portrait{grid-area:1/2/3;position:relative;margin:20px 16px 0 0;align-self:start}
+  .portrait{grid-area:1/2/3;position:relative;align-self:start}
   .portrait img{display:block;width:100%;height:auto;border-radius:18px;position:relative}
 
-  .availability{display:flex;align-items:center;gap:12px;color:var(--accent);font:14px var(--mono)}
+  .availability{display:flex;align-items:center;gap:12px;color:var(--accent);font:400 var(--fs-sm) var(--sans)}
   .availability:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px #c5eea415}
-  .hero h1{font-size:clamp(58px,6.4vw,80px);letter-spacing:-.045em;line-height:1;margin:22px 0 14px}
-  .role{color:var(--accent);font:600 29px var(--head)}
-  .hero p.lede{margin:18px 0 0;max-width:52ch}
+  .hero h1{font:700 var(--display)/1.2 var(--head);letter-spacing:0;margin:22px 0 14px}
+  .role{color:var(--accent);font:700 var(--role) var(--head)}
+
   .hero .cta,.socials{justify-content:flex-start}
   .socials a{padding:10px 0}
   .socials{margin-top:10px}
-  .outcomes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:46px;padding:30px 0;border-block:1px solid var(--line)}
+  .outcomes{display:grid;grid-template-columns:repeat(4,1fr);margin-top:46px}
   .outcomes div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
-  .outcomes dd{font:600 38px var(--head);color:var(--accent)}
-  .outcomes dt{color:var(--muted);font-size:14px}
-  .about{grid-template-columns:1fr 1fr;grid-template-areas:"intro facts"}
+  .outcomes dd{font:700 var(--metric) var(--head);color:var(--accent)}
+  .outcomes dt{color:var(--muted);font-size:var(--fs-sm)}
+  .about{grid-template-columns:1fr 1fr;grid-template-areas:"intro facts";display:grid;gap:var(--gap)}
   .cred{flex-basis:calc(50% - 8px)}
-  .head{margin-bottom:30px}
+
   .fact b{overflow-wrap:anywhere}
   @media(max-width:920px){
     .about{grid-template-columns:100%;grid-template-areas:"intro" "facts"}
@@ -422,15 +362,14 @@
   @media(max-width:720px){
     .hero{padding-top:106px}
     .overview{grid-template-columns:106px 1fr}
-    .portrait{grid-area:1/1;margin:0;width:82px}
+    .portrait{grid-area:1/1}
   
     .summary{grid-column:1/-1}
-    .hero h1{font-size:clamp(44px,13vw,62px);margin-top:28px}
-    .role{font-size:23px}
+    .hero h1{margin-top:28px}
+    :root{--display:clamp(38px,12.57vw,54px);--role:23px;--gutter:22px}
     .hero .cta{margin-top:24px;gap:10px}
-    .hero .btn{padding:12px 16px;font-size:14px}
-    .outcomes{margin-top:24px;gap:24px 14px}
-    .outcomes dd{font-size:32px}
+
+    .outcomes{margin-top:38px}
     .cred{flex-basis:100%}
     .nav-links .btn{display:none}
     .menu-btn{width:44px;height:44px}
@@ -474,23 +413,20 @@
   body>nav{background:#111b12b8;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
   .mobile-menu{background:#121d14;max-height:calc(100dvh - 72px);overflow:auto}
   .card,.outcomes,.portrait,.btn-surface,.menu-btn{
-    background:linear-gradient(125deg,#f4ffe817,#f4ffe807);
-    border:1px solid #edffe337;border-top-color:#f4ffe85c;
-    box-shadow:inset 0 1px 0 #ffffff09,0 14px 40px #06130724;
+    background:var(--glass);
+    border:1px solid var(--edge);border-top-color:#f4ffe85c;
+    box-shadow:var(--shadow);
     -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)
   }
-  .card,.outcomes{border-radius:26px}
-  .portrait{margin:16px 0 0 auto;padding:14px;width:94%;max-width:326px;border-radius:38px}
-  .portrait img{border-radius:26px}
+  .card,.outcomes{border-radius:var(--radius)}
+  .portrait{margin:0 0 0 auto;padding:14px;width:94%;max-width:340px;border-radius:38px}
+  .portrait img{border-radius:var(--radius)}
   .photo-label{padding:16px 10px 6px;font-size:19px;font-weight:500}
   .photo-label small{display:block;font-size:14px;color:var(--muted);font-weight:400}
-  .outcomes{padding:30px 12px;gap:0}
+  .outcomes{padding:30px 12px}
   .outcomes div{padding:0 24px}
   .outcomes div+div{border-left:1px solid var(--line)}
-  .outcomes dd{color:var(--text);font-size:34px}
-  .availability{font:500 14px var(--sans)}
-  .hero h1{font-weight:500}
-  .btn-primary{background:#edf5e5}
+
   .btn-primary,.btn-surface{border-radius:14px}
   .project .side,.badge,.star .result,.attack code{background:#dcffae09}
   .mini,.benefit .icon,.cred i{box-shadow:none;background:#d5ffa612;color:var(--accent)}
@@ -505,20 +441,26 @@
     .photo-label{display:none}
     .outcomes{padding:20px 4px}
     .outcomes div{padding:0 12px}
-    .outcomes dd{font-size:29px}
-    .outcomes dt{font-size:13px}
-    @media (prefers-reduced-motion: no-preference) {
-    body::before {
-      inset:-10%;
-      pointer-events:none;
-      animation:forest-drift 18s ease-in-out infinite alternate;
-    }
-    @keyframes forest-drift {
-      from { transform:translate3d(-6%, 4%, 0) }
-      to   { transform:translate3d(6%, -4%, 0) }
-    }
+    .outcomes dd{font-size:clamp(28px,8.72vw,34px)}
+
+    .hero:before{mask-image:radial-gradient(ellipse 70% 37% at 94% 34%,black,transparent)}
   }
-  .hero:before{mask-image:radial-gradient(ellipse 70% 37% at 94% 34%,black,transparent)}
+
+  .logo { font:700 16px var(--sans); letter-spacing:0 }
+  .logo-mark { font:700 17px var(--sans) }
+  .hero .btn { min-height:48px; justify-content:center }
+  .hero .btn-primary { min-width:158px }
+  .hero .btn-surface { min-width:150px }
+  .hero p.lede { line-height:1.45 }
+  .project > *, .about > *, .tl-item > *, .star dd { min-width:0; overflow-wrap:anywhere }
+  .card:focus-visible { outline-offset:3px }
+  @media(max-width:720px) {
+    .hero p.lede { font-size:var(--fs-base) }
+    .hero .btn { padding-inline:10px; font-size:15px }
+  }
+  @media(max-width:370px) {
+    .hero .btn { min-width:0; flex:auto; font-size:14px }
+    .logo { font-size:14px }
   }
 
   /* Glass motion — independent entry and hover transforms */
@@ -535,7 +477,7 @@
     }
     .outcomes { animation-delay:90ms; animation-fill-mode:backwards }
     .card,.portrait,.outcomes {
-      transition:transform .32s cubic-bezier(.2,.75,.3,1),border-color .3s,box-shadow .3s;
+      transition:transform .36s var(--ease),border-color .3s,box-shadow .3s;
     }
   }
   @media (hover:hover) and (pointer:fine) {
@@ -545,8 +487,11 @@
     }
   }
   @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-    :is(.card,.portrait,.outcomes):hover { transform:translateY(-3px) }
-    .card.project:hover { transform:translateY(-1px) }
+    :is(.card,.portrait,.outcomes):hover {
+      transform:perspective(1400px) translateY(var(--lift,-3px))
+        rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+    }
+    .card.project { --lift:-1px }
   }
   @media (prefers-reduced-motion:reduce) {
     .btn:hover { transform:none }
@@ -559,12 +504,14 @@
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a href="#" class="logo"><span class="logo-mark">SN</span>Sai Nikhith Atmakuri</a>
+    <a href="#" class="logo"><span class="logo-mark" aria-hidden="true">SN</span>Sai Nikhith Atmakuri</a>
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#work">Projects</a>
+      <a href="#writeups">Write-ups</a>
       <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
       <a class="btn btn-surface" href="#contact">Contact</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
@@ -588,7 +535,7 @@
       <div class="summary">
         <h1>Sai Nikhith<br>Atmakuri</h1>
         <p class="role">Tier 2 SOC Analyst</p>
-        <p class="lede">At Booz Allen Hamilton, I investigate incidents and tune detections for federal clients using Microsoft Sentinel and Defender XDR.</p>
+        <p class="lede">I investigate security incidents for federal clients at Booz Allen Hamilton using Microsoft Sentinel and Defender XDR.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#work">View projects ↓</a>
           <a class="btn btn-surface" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
@@ -646,7 +593,7 @@
     <div class="head reveal">
       <span class="eyebrow">02 · Experience</span>
       <h2>Experience &amp; education</h2>
-      <p>Where I've done security work, and what it changed.</p>
+
     </div>
     <div class="timeline">
       <div class="tl-item reveal">
@@ -693,7 +640,7 @@
     <div class="head reveal">
       <span class="eyebrow">03 · Projects</span>
       <h2>From rule to incident report</h2>
-      <p>Four home-lab projects that cover the full path: write the detection, test it, deploy it, triage the alert, investigate the incident. The attacks are simulated, and each project marks which results are verified and which are still pending.</p>
+      <p>In these four labs, I test detection rules against simulated attacks and follow the alerts through triage and investigation. Each project shows what I verified and what still needs testing.</p>
     </div>
 
     <div class="projects">
@@ -703,7 +650,7 @@
           <div class="num">01 · DETECTION AS CODE</div>
           <h3>Detection-as-code pipeline</h3>
           <dl class="star">
-            <div><dt>Situation</dt><dd>Most 2025–2026 intrusions start with techniques like ClickFix, LOLBins and LSASS dumping, and end with shadow-copy deletion before ransomware. Detection rules for them are usually written per SIEM and shipped untested.</dd></div>
+            <div><dt>Situation</dt><dd>I needed to catch suspicious Windows activity across multiple SIEMs. Maintaining separate rules made it harder to test the same behavior consistently.</dd></div>
             <div><dt>Task</dt><dd>Write each Windows detection once, prove it works before it ships, and deploy it to Splunk and Microsoft tools without rewriting it.</dd></div>
             <div><dt>Action</dt><dd>Wrote Sigma rules with documented false positives and renamed-binary coverage. Built a Python rule evaluator and a GitHub Actions pipeline that lints every rule, replays labelled attack and benign events, converts the rules and blocks any regression.</dd></div>
             <div class="result"><dt>Result</dt><dd><b>12 rules</b> covering <b>11 ATT&amp;CK techniques</b>, auto-converted to <b>3 query targets</b> (Splunk SPL, Defender XDR KQL, Sentinel KQL). <b>67 of 67</b> labelled test cases pass on every push, and a missed attack fails the build.</dd></div>
@@ -834,12 +781,12 @@
     <div class="head reveal">
       <span class="eyebrow">04 · Write-ups</span>
       <h2>Reports &amp; write-ups</h2>
-      <p>Incident reports and lab guides from my projects, written for the analyst who reads them next.</p>
+      <p>Read the incident timelines, review the evidence, or follow the steps to reproduce a lab.</p>
     </div>
     <div class="writeups">
       <a class="card wu reveal" href="https://github.com/Nikhith-ni7/ransomware-precursor-investigation/blob/main/IR-report.md" target="_blank" rel="noopener">
         <span class="wu-type">Incident report</span><h3>Ransomware precursors: Kerberoasting, ESC1 and backup deletion</h3>
-        <p>Findings, a linked same-actor hypothesis, and the evidence still needed to confirm it.</p><span class="wu-more">Read report →</span></a>
+        <p>What connects the three alerts, and what evidence would show whether one person was behind them.</p><span class="wu-more">Read report →</span></a>
       <a class="card wu reveal" href="https://github.com/Nikhith-ni7/sentinel-identity-detection-lab/blob/main/incident-report.md" target="_blank" rel="noopener">
         <span class="wu-type">Incident report</span><h3>Identity attacks in Microsoft Sentinel</h3>
         <p>Incident evidence from six analytics rules and the response decision for each one.</p><span class="wu-more">Read report →</span></a>
@@ -864,7 +811,7 @@
     <div class="head reveal">
       <span class="eyebrow">05 · Approach</span>
       <h2>How I work</h2>
-      <p>Three habits that run through my job and every project.</p>
+
     </div>
     <div class="benefits">
       <div class="card benefit reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/></svg></div><h3>Test each detection</h3><p>I check whether a rule catches suspicious activity and how it handles ordinary behavior that looks similar. In my lab, I run both cases on every push.</p></div>
@@ -918,11 +865,11 @@
   <div class="beams"></div>
   <div class="wrap reveal">
     <span class="eyebrow">08 · What's next</span>
-    <h2>Get in touch</h2>
+    <h2>Let’s talk about your SOC</h2>
     <p>I'm open to SOC, incident response and detection engineering roles, and I'm willing to relocate.</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://www.linkedin.com/in/sai-nikhith-atmakuri-204b501b1/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-      <a class="btn btn-surface" href="mailto:satmakuri7@gmail.com">Say hello</a>
+      <a class="btn btn-surface" href="mailto:satmakuri7@gmail.com">Email me</a>
       <a class="btn btn-surface" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
     </div>
   </div>
@@ -932,7 +879,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Sai Nikhith Atmakuri</span>
-    <nav>
+    <nav aria-label="Footer">
       <a href="#work">Projects</a>
       <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="mailto:satmakuri7@gmail.com">Email</a>
@@ -945,11 +892,36 @@
 <script>
   const glow = document.querySelector('.pointer-glow');
   const follow = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  const hideGlow = () => glow.classList.remove('active');
+  let activeCard = null;
+  function resetTilt() {
+    if (!activeCard) return;
+    activeCard.style.removeProperty('--tilt-x');
+    activeCard.style.removeProperty('--tilt-y');
+    activeCard = null;
+  }
+  function hideGlow() {
+    glow.classList.remove('active');
+    resetTilt();
+  }
+  function tiltCard(event) {
+    const card = event.target.closest('.card, .portrait, .outcomes');
+    if (activeCard !== card) resetTilt();
+    if (!card) return;
+    activeCard = card;
+    const bounds = card.getBoundingClientRect();
+    // Keep long project descriptions almost flat.
+    const limit = Math.min(1.6, 380 / Math.max(bounds.width, bounds.height));
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    card.style.setProperty('--tilt-x', (-2 * y * limit).toFixed(2) + 'deg');
+    card.style.setProperty('--tilt-y', (2 * x * limit).toFixed(2) + 'deg');
+  }
+  window.addEventListener('scroll', resetTilt, {passive:true});
   function moveGlow(event) {
     if (event.pointerType !== 'mouse') return hideGlow();
     glow.style.transform = 'translate3d(' + event.clientX + 'px,' + event.clientY + 'px,0)';
     glow.classList.add('active');
+    tiltCard(event);
   }
   function syncGlow() {
     hideGlow();
@@ -975,7 +947,7 @@
   };
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   document.querySelectorAll('.mobile-menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
 
   // Highlight the nav link for the section in view
   const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];

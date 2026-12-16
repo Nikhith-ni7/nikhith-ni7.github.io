@@ -72,7 +72,7 @@ Home-lab projects built on simulated attack data. Each repository marks which re
 ## Built with
 
 - Hand-written **HTML and CSS** in a single `index.html`: no framework, no build step and no trackers
-- Fonts: Inter Tight (headings), Inter (body) and JetBrains Mono (labels) from Google Fonts, on a fixed type scale
+- Fonts: Inter (headings and body) and JetBrains Mono (technical labels) from Google Fonts, with responsive heading sizes
 - Responsive layout tested at phone, tablet and desktop sizes, with a mobile menu and a nav that highlights the current section
 - Accessibility: skip link, visible keyboard focus, readable contrast, no auto-scrolling text and reduced-motion support
 - Open Graph tags for link previews on LinkedIn and other sites
