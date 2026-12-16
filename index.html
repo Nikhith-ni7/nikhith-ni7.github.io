@@ -487,6 +487,21 @@
     }
   }
   @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .outcomes { position:relative }
+    :is(.card,.portrait,.outcomes)::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:2;
+      pointer-events:none;
+      border-radius:inherit;
+      background:linear-gradient(115deg,transparent 38%,#f6ffe90a 46%,#f6ffe916 50%,#f6ffe905 55%,transparent 62%);
+      background-size:200% 160%;
+      background-position:var(--reflection,50% 50%);
+      opacity:0;
+      transition:background-position .36s var(--ease),opacity .25s ease;
+    }
+    :is(.card,.portrait,.outcomes).reflecting:hover::after { opacity:1 }
     :is(.card,.portrait,.outcomes):hover {
       transform:perspective(1400px) translateY(var(--lift,-3px))
         rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
@@ -897,6 +912,8 @@
     if (!activeCard) return;
     activeCard.style.removeProperty('--tilt-x');
     activeCard.style.removeProperty('--tilt-y');
+    activeCard.style.removeProperty('--reflection');
+    activeCard.classList.remove('reflecting');
     activeCard = null;
   }
   function hideGlow() {
@@ -915,8 +932,13 @@
     const y = (event.clientY - bounds.top) / bounds.height - .5;
     card.style.setProperty('--tilt-x', (-2 * y * limit).toFixed(2) + 'deg');
     card.style.setProperty('--tilt-y', (2 * x * limit).toFixed(2) + 'deg');
+    // The oversized gradient moves opposite its CSS position percentages.
+    const lightX = (50 - x * 84).toFixed(1);
+    const lightY = (50 - y * 60).toFixed(1);
+    card.style.setProperty('--reflection', lightX + '% ' + lightY + '%');
+    card.classList.add('reflecting');
   }
-  window.addEventListener('scroll', resetTilt, {passive:true});
+  window.addEventListener('scroll', () => {    if (activeCard && !activeCard.matches(':hover')) resetTilt();  }, {passive:true});
   function moveGlow(event) {
     if (event.pointerType !== 'mouse') return hideGlow();
     glow.style.transform = 'translate3d(' + event.clientX + 'px,' + event.clientY + 'px,0)';
