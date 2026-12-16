@@ -446,6 +446,17 @@
       radial-gradient(ellipse at 6% 18%,#435b384d,transparent 50%),
       linear-gradient(124deg,#171e15,#0c150f 75%,#192719)
   }
+  @media (prefers-reduced-motion: no-preference) {
+    body::before {
+      inset:-10%;
+      pointer-events:none;
+      animation:forest-drift 18s ease-in-out infinite alternate;
+    }
+    @keyframes forest-drift {
+      from { transform:translate3d(-6%, 4%, 0) }
+      to   { transform:translate3d(6%, -4%, 0) }
+    }
+  }
   .hero:before{
     content:"";position:absolute;inset:0;z-index:-1;
     background:repeating-radial-gradient(ellipse 60% 100% at 96% 104%,transparent 0 12px,#c4ed9842 13px,transparent 14px);
@@ -488,7 +499,18 @@
     .outcomes div{padding:0 12px}
     .outcomes dd{font-size:29px}
     .outcomes dt{font-size:13px}
-    .hero:before{mask-image:radial-gradient(ellipse 70% 37% at 94% 34%,black,transparent)}
+    @media (prefers-reduced-motion: no-preference) {
+    body::before {
+      inset:-10%;
+      pointer-events:none;
+      animation:forest-drift 18s ease-in-out infinite alternate;
+    }
+    @keyframes forest-drift {
+      from { transform:translate3d(-6%, 4%, 0) }
+      to   { transform:translate3d(6%, -4%, 0) }
+    }
+  }
+  .hero:before{mask-image:radial-gradient(ellipse 70% 37% at 94% 34%,black,transparent)}
   }
 
   /* Glass motion — independent entry and hover transforms */
